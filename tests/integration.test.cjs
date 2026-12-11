@@ -75,7 +75,7 @@ test(
   "blocked library additions and swaps cannot bypass profile restrictions",
   withApp((a) => {
     ready(a);
-    a.run("doStartWorkout('d1')");
+    a.run("AF.state.blockedExercises.push('Dumbbell Shoulder Press');doStartWorkout('d1')");
     const size = a.run("workoutExercises.length");
     a.run(
       "addExerciseFromLib(EXERCISE_LIBRARY.find(e=>e.name==='Dumbbell Shoulder Press').id)",
@@ -402,7 +402,7 @@ test(
     a.run("doStartWorkout('d1');updateProgress()");
     assert.equal(
       a.document.getElementById("workout-prog-txt").textContent,
-      "0/8 Sätze",
+      "0/10 Sätze",
     );
   }),
 );

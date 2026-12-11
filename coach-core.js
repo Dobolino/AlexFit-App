@@ -13,8 +13,6 @@
     "sodium_mg",
   ];
   const DEFAULT_BLOCKED = [
-    "Dumbbell Shoulder Press",
-    "Overhead Triceps Extension",
     "Farmer's Walk (Dumbbells)",
     "Pike Push-ups",
     "Dumbbell Shrugs",

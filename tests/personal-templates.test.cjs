@@ -83,3 +83,25 @@ test("weights logged before the plan start are references, not start weights", (
     a.close();
   }
 });
+
+test("plan v2 unblocks shoulder press and overhead extension once; a later block sticks", () => {
+  const a = boot({
+    af_coach: {
+      blockedExercises: ["Dumbbell Shoulder Press", "Overhead Triceps Extension", "Pike Push-ups"],
+    },
+  });
+  let stored;
+  try {
+    assert.deepEqual(JSON.parse(a.run("JSON.stringify(AF.state.blockedExercises)")), ["Pike Push-ups"]);
+    a.run("AF.state.blockedExercises.push('Dumbbell Shoulder Press');localStorage.setItem('af_coach',JSON.stringify(AF.state))");
+    stored = { af_coach: JSON.parse(a.window.localStorage.getItem("af_coach")) };
+  } finally {
+    a.close();
+  }
+  const b = boot(stored);
+  try {
+    assert.ok(b.run("AF.state.blockedExercises.includes('Dumbbell Shoulder Press')"));
+  } finally {
+    b.close();
+  }
+});

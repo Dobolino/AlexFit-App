@@ -9,6 +9,14 @@
     state.weightStagesVersion = "custom-2026-10-26";
     persist();
   }
+  // Plan v2 uses both pressing variations; unblock them once at the user's request.
+  // A later neck report blocks them again through the pain check.
+  if (!state.planV2Unblocked) {
+    const planV2 = ["Dumbbell Shoulder Press", "Overhead Triceps Extension"];
+    state.blockedExercises = state.blockedExercises.filter((n) => !planV2.includes(n));
+    state.planV2Unblocked = true;
+    persist();
+  }
   // Activate the requested replacement once, without deleting logs, templates
   // or an in-progress session. Previous assignments remain in the JSON backup.
   if (settings.trainingPlanVersion !== AlexFitTraining.VERSION) {

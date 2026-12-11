@@ -211,10 +211,6 @@ test(
   appTest((app) => {
     app.run("addExerciseFromLib('lib_c1')");
     assert.ok(app.run("workoutExercises.some(e=>e.unit==='seconds')"));
-    // Exercises on the neck-safety block list cannot be completed.
-    app.run(
-      "workoutExercises=workoutExercises.filter(e=>!AF.state.blockedExercises.includes(e.name))",
-    );
     app.run(
       "workoutExercises.forEach(e=>e.setData.forEach(s=>Object.assign(s,{weight:e.bw?'':'16',reps:e.unit==='seconds'?'30':'10',rpe:8,done:true})));saveSession()",
     );

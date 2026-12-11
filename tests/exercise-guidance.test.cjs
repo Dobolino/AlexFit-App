@@ -9,7 +9,7 @@ test('third set copies current load and reps without marking it complete or copy
   const set = a.run('workoutExercises[0].setData[2]');
   assert.equal(set.weight, '16'); assert.equal(set.reps, '10');
   assert.equal(set.done, false); assert.equal(set.rpe, undefined);
-  assert.match(a.document.getElementById('workout-prog-txt').textContent, /11 Sätze/);
+  assert.match(a.document.getElementById('workout-prog-txt').textContent, /13 Sätze/);
   a.run('restoreSession();renderExerciseList()');
   assert.equal(a.run('workoutExercises[0].setData.length'), 3);
   assert.match(a.document.querySelector('.af-workout-flow').textContent, /1\/3/);
