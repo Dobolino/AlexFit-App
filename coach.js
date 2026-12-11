@@ -30,6 +30,17 @@
       (p) => !previous.weekPlans.includes(p),
     );
     if (persist()) {
+      // The June–July split stays available as archived templates, never auto-loaded.
+      const splitDays = ["Brust / Trizeps", "Beine / Core", "Rücken / Bizeps", "Schulter / Core"];
+      const linked = new Set(Object.values(settings.templateSchedule || {}));
+      const archived = getTemplates().map((t) =>
+        (linked.has(t.id) || splitDays.includes(t.dayName)) && !/^Archiv 4er-Split/.test(t.name || "")
+          ? { ...t, name: "Archiv 4er-Split Juni–Juli · " + (t.name || t.dayName || "Vorlage") }
+          : t,
+      );
+      saveTemplates(archived);
+      delete settings.personalTemplatesRestored;
+      settings.gymMode = false;
       settings.trainingPlanVersion = AlexFitTraining.VERSION;
       settings.templateSchedule = {};
       settings.activePhase = "p1";
@@ -43,6 +54,13 @@
   }
   // Register the new variants in the existing picker and anatomy view, without
   // inventing video links or renaming the user's historical exercises.
+  // The gym programme is archived; the home plan is the only active plan.
+  document.getElementById("gym-toggle-btn")?.setAttribute("hidden", "");
+  if (settings.gymMode) {
+    settings.gymMode = false;
+    saveSettings();
+    applyActivePlan();
+  }
   const anatomyAliases = {
     "Reverse Dumbbell Lunges": "Dumbbell Lunges",
     "Stationary Dumbbell Split Squat": "Bulgarian Split Squat",
@@ -50,7 +68,23 @@
     "Close-Grip Dumbbell Floor Press": "Close-Grip Bench Press",
     "Weighted Glute Bridge": "Glute Bridge",
   };
-  for (const ex of WORKOUT_PLANS.p2.days.flatMap((d) => d.exercises)) {
+  if (!EXERCISE_MUSCLES["Hanging Leg Raises"])
+    EXERCISE_MUSCLES["Hanging Leg Raises"] = { pri: [M.ABS, M.HIP_FLEXOR], sec: [M.OBLIQUE, M.FOREARM] };
+  const planExercises = new Map(
+    Object.values(WORKOUT_PLANS).flatMap((p) => p.days.flatMap((d) => d.exercises)).map((ex) => [ex.name, ex]),
+  );
+  // Earlier plan variants with curated videos stay available as swaps.
+  if (!planExercises.has("Close-Grip Dumbbell Floor Press"))
+    planExercises.set("Close-Grip Dumbbell Floor Press", {
+      id: "legacy_floor_press",
+      name: "Close-Grip Dumbbell Floor Press",
+      muscle: "Trizeps",
+      sets: 2,
+      reps: "10–15",
+      restTimer: 90,
+      note: "Am Boden, neutraler Griff, Oberarme nicht stark abspreizen.",
+    });
+  for (const ex of planExercises.values()) {
     if (!EXERCISE_LIBRARY.some((e) => e.name === ex.name))
       EXERCISE_LIBRARY.push({ ...ex, id: "coach_" + ex.id });
     if (!EXERCISE_INFO[ex.name])
@@ -849,50 +883,7 @@
     const topGoal = document.getElementById('goal-weight-display');
     if (topGoal) topGoal.textContent = state.profile.goalMode === 'recomp' ? 'Rekomposition' : '→ ' + settings.goalKg + ' kg';
   }
-  function applyPersonalTemplates() {
-    const templates = getTemplates();
-    const names = {
-      d1: "Brust / Trizeps",
-      d4: "Beine / Core",
-      d2: "Rücken / Bizeps",
-      d3: "Schulter / Core",
-    };
-    const found = Object.entries(names).map(([dayId, name]) => [
-      dayId,
-      templates
-        .filter((t) => t.dayId === dayId && t.dayName === name)
-        .sort((a, b) =>
-          String(b.updatedAt || b.createdAt || "").localeCompare(
-            String(a.updatedAt || a.createdAt || ""),
-          ),
-        )[0],
-    ]);
-    if (found.some(([, t]) => !t)) return;
-    if (!settings.personalTemplatesRestored) {
-      settings.templateSchedule = { ...(settings.templateSchedule || {}) };
-      for (const [id, t] of found)
-        if (!settings.templateSchedule[id])
-          settings.templateSchedule[id] = t.id;
-      settings.personalTemplatesRestored = true;
-      saveSettings();
-    }
-    for (const plan of Object.values(WORKOUT_PLANS))
-      for (const [id, t] of found) {
-        if (settings.templateSchedule?.[id] !== t.id) continue;
-        const day = plan.days.find((d) => d.id === id);
-        day.name = t.dayName;
-        day.muscles = [
-          ...new Set(t.exercises.map((e) => e.muscle).filter(Boolean)),
-        ];
-        day.exercises = t.exercises.map((e, i) => ({
-          ...e,
-          id: "personal_" + id + "_" + i,
-          restTimer: /Core|Bizeps|Trizeps|Waden/.test(e.muscle) ? 90 : 120,
-        }));
-      }
-  }
   function applyWeekSchedule() {
-    applyPersonalTemplates();
     const start = C.monday(todayISO());
     PLAN_DOW = {};
     for (let i = 0; i < 7; i++) {
@@ -933,7 +924,7 @@
       plan = getActivePlan();
     el.id = "af-training-guidance";
     el.className = "af-card";
-    el.innerHTML = `<h2>Dein 12-Wochen-Plan</h2><p>Mo Oberkörper A · Di Unterkörper A · Mi Oberkörper B · Fr Unterkörper B · Sa Cardio nach Wahl. Donnerstag und Sonntag frei.</p>${note("Vier Krafttage, je etwa 45–60 Minuten inklusive Aufwärmen. Vorher fünf Minuten locker gehen und 1–2 leichte Aufwärmsätze der ersten Übungen; diese zählen nicht als Arbeitssätze.")}<h3>${esc(plan.label)} · ${esc(plan.subtitle)}</h3><p>${esc(plan.guidance)}</p>${note(`Reserve: ${plan.rir} saubere Wiederholungen. Pausen je Übung: ${plan.restLabel}. Bei zwei erfolgreichen Einheiten am oberen Wiederholungsziel und RPE höchstens 8 die nächstkleine passende Hantelstufe prüfen.`)}${note("Samstag: Bike, WaterRower oder WalkingPad frei wählen und im Cardio-Tab erfassen. Nach viel Bike unter der Woche ist keine weitere harte Einheit nötig. Vor einer harten Samstagstour am Freitag je Übung einen Satz weniger; bei stark müden Beinen verschieben.")}${note("Der neue Plan beginnt einmalig mit Phase 1. Vorherige Programm-Einstellungen und zukünftige Kraft-Zuordnungen sind im JSON-Backup unter coach.trainingPlanArchives archiviert. Vorlagen selbst, Trainingshistorie und laufende Einheiten bleiben erhalten.")}${button("Cardio erfassen", "cardio")}`;
+    el.innerHTML = `<h2>Dein 12-Wochen-Plan</h2><p>Mo Oberkörper A · Di Unterkörper A · Mi Oberkörper B · Fr Unterkörper B · Samstag Cardio (Bike oder Spazieren).</p>${note("Do frei: 10 Minuten Mobilität, 20–30 Minuten spazieren, optional lockere Bike-Ausfahrt in Zone 2. So frei: längere Bike-Ausfahrt möglich.")}${note("Aufwärmen: 5 Minuten Mobilität für Nacken und Schultern (Brustwirbelsäule rotieren, Schulterblätter an der Wand, Brustdehnung), dann 1–2 Aufwärmsätze der ersten Übung; diese zählen nicht als Arbeitssätze.")}<h3>${esc(plan.label)} · ${esc(plan.subtitle)}</h3><p>${esc(plan.guidance)}</p>${note(`Reserve: ${plan.rir} saubere Wiederholungen. Pausen: ${plan.restLabel}. Gelingt in allen Sätzen die obere Wiederholungszahl mit dieser Reserve, beim nächsten Mal eine Wiederholung mehr oder den kleinsten Gewichtsschritt – bei Kurzhanteln lieber zuerst über Wiederholungen.`)}${note("Bei 24 kg (schwerste Hantel) für Bankdrücken, Rudern und Goblet Squat: zuerst 24 kg × 12–15, dann × 15–20; danach Tempo (3 s runter, 1 s Pause, explosiv hoch, 8–12 Wdh); danach 1,5-Wiederholungen (6–10 Wdh). Später schwerere Hanteln oder einmal pro Woche Gym für Beine und Rücken.")}${note("Startgewichte: alte Bestleistungen (Bankdrücken 20,5 × 15, Kniebeugen 11,5 × 15, Schulterdrücken 13,5 × 15) sind nur Referenz. Gewicht vor dem Start aktuell eintragen; 80 kg sind das Langzeitziel, in 12 Wochen sind 6–8 kg weniger realistisch.")}${note("Deine Vorlagen vom 4er-Split (Juni–Juli) bleiben als „Archiv 4er-Split Juni–Juli“ erhalten und werden nicht mehr automatisch geladen.")}${button("Cardio erfassen", "cardio")}`;
     document.getElementById("screen-workout-select").prepend(el);
     if (settings.gymMode) {
       const rows = Object.entries(PLAN_DOW).sort(([a], [b]) => (Number(a)+6)%7 - (Number(b)+6)%7)
@@ -942,9 +933,7 @@
           return ["So","Mo","Di","Mi","Do","Fr","Sa"][Number(dow)] + " " + esc(day.name);
         });
       el.innerHTML = `<h2>${esc(plan.label)}</h2><p>${rows.join(" · ") || "Keine Einheit eingeplant."}</p><div class="af-toolbar">${button("Wochenplan", "week")}${button("Cardio erfassen", "cardio")}</div>`;
-    } else if (settings.personalTemplatesRestored)
-      el.innerHTML =
-        "<h2>Deine eigenen Templates</h2><p>Mo Brust / Trizeps · Di Beine / Core · Mi Rücken / Bizeps · Fr Schulter / Core · Sa Cardio nach Wahl.</p><p>Deine gespeicherten Vorlagen sind wieder zugeordnet und bleiben unverändert erhalten.</p><details><summary>Coaching-Hinweise</summary><p>Wiedereinstieg: In den ersten zwei Wochen werden pro Übung höchstens zwei Arbeitssätze geladen. Anschliessend den Umfang nach Erholung beurteilen, nicht automatisch mehr Intensitätstechniken ergänzen.</p><p>Core bleibt an zwei Tagen integriert. Bei 60 Minuten zuerst optionale Isolationen kürzen, nicht alle Core-Übungen zusätzlich stapeln. Beim Beintag können Glute Bridge oder Russian Twist entfallen; beim Schultertag eine Crunch-Variante statt beider wählen.</p><p>Überkopf-Trizepsstrecken und Schulterdrücken bleiben bei aktiver Übungssperre gesperrt. Nicht gesperrt bedeutet nicht automatisch beschwerdefrei. Ab Wheel nur kontrolliert, mit kurzem Bewegungsweg; sonst Dead Bug wählen.</p><p>Alte Trainingslasten sind Referenzen, keine Einstiegsvorgabe nach der Pause. Etwa drei Wiederholungen Reserve lassen; grosse Übungen 120 Sekunden, Isolationen/Core 60–90 Sekunden pausieren.</p></details>";
+    }
   };
   const originalPreview = openWorkoutPreview;
   openWorkoutPreview = function (dayId) {
@@ -977,17 +966,7 @@
       renderPain();
       return;
     }
-    applyPersonalTemplates();
     originalStart(dayId);
-    if (settings.personalTemplatesRestored && getScheduledTemplate(dayId)) {
-      workoutExercises = workoutExercises.map((ex) => ({
-        ...ex,
-        restTimer: /Core|Bizeps|Trizeps|Waden/.test(ex.muscle) ? 90 : 120,
-        setData:
-          getActivePhaseId() === "p1" ? ex.setData.slice(0, 2) : ex.setData,
-      }));
-      workoutBaselineSignature = getWorkoutPlanSignature(workoutExercises);
-    }
     activeWorkoutDay = { ...activeWorkoutDay, phaseId: getActivePhaseId() };
     workoutExercises = workoutExercises.map((ex) => ({
       ...C.definition(ex.name, ex),

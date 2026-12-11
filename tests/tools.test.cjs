@@ -117,7 +117,7 @@ test("completed training is never moved", () =>
 test("prefill uses one matching session, keeps target sets and clears RPE and completion", () =>
   app((a) => {
     a.run(
-      "history=[{date:'2026-01-01',dayId:'d1',name:'Oberkörper A',exercises:[{name:'Dumbbell Bench Press',unit:'reps',sets:[{weight:18,reps:10,rpe:9},{weight:20.5,reps:9,rpe:8},{weight:22.5,reps:8,rpe:10}]}]},{date:'2026-01-02',dayId:'d2',name:'Other',exercises:[{name:'Dumbbell Bench Press',sets:[{weight:24,reps:5}]}]}];doStartWorkout('d1')",
+      "history=[{date:todayISO(),dayId:'d1',name:'Oberkörper A',exercises:[{name:'Dumbbell Bench Press',unit:'reps',sets:[{weight:18,reps:10,rpe:9},{weight:20.5,reps:9,rpe:8},{weight:22.5,reps:8,rpe:10}]}]},{date:todayISO(),dayId:'d2',name:'Other',exercises:[{name:'Dumbbell Bench Press',sets:[{weight:24,reps:5}]}]}];doStartWorkout('d1')",
     );
     assert.equal(a.run("workoutExercises[0].setData.length"), 2);
     assert.equal(a.run("workoutExercises[0].setData[0].weight"), "18");
@@ -125,12 +125,14 @@ test("prefill uses one matching session, keeps target sets and clears RPE and co
     assert.equal(a.run("workoutExercises[0].setData[0].rpe"), undefined);
     assert.equal(a.run("workoutExercises[0].setData.some(s=>s.done)"), false);
   }));
-test("no matching prior session means no unrelated set values are imported", () =>
+test("no matching prior session means the plan start weight, never unrelated or pre-plan values", () =>
   app((a) => {
     a.run(
-      "history=[{date:'2026-01-02',dayId:'d2',name:'Other',exercises:[{name:'Dumbbell Bench Press',sets:[{weight:24,reps:5}]}]}];doStartWorkout('d1')",
+      "history=[{date:todayISO(),dayId:'d2',name:'Other',exercises:[{name:'Dumbbell Bench Press',sets:[{weight:24,reps:5}]}]},{date:'2026-01-01',dayId:'d1',name:'Oberkörper A',exercises:[{name:'Dumbbell Bench Press',sets:[{weight:20.5,reps:15}]},{name:'Single-Arm Dumbbell Row',sets:[{weight:10,reps:15}]}]}];doStartWorkout('d1')",
     );
-    assert.equal(a.run("workoutExercises[0].setData[0].weight"), "");
+    assert.equal(a.run("workoutExercises[0].setData[0].weight"), "16");
+    assert.equal(a.run("workoutExercises[0].setData[0].reps"), "");
+    assert.equal(a.run("workoutExercises[1].setData[0].weight"), "");
   }));
 test("copy only changes next open set and leaves completed values intact", () =>
   app((a) => {

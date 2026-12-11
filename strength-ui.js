@@ -35,6 +35,12 @@
     "Close-Grip Dumbbell Floor Press": "Enges Bodendrücken",
     "Dumbbell Kickbacks": "Trizeps-Kickbacks",
     "Hollow Body Hold": "Hollow Hold",
+    "Pull-ups / Negative Pull-ups": "Klimmzüge / Negative",
+    "Overhead Triceps Extension": "Trizepsdrücken über Kopf",
+    "Dumbbell Shoulder Press": "Schulterdrücken",
+    "Hanging Leg Raises": "Hängendes Beinheben",
+    "Side Plank": "Seitstütz",
+    "Suitcase Carry": "Suitcase Carry",
   };
   const displayName = (name) => names[name] || name;
   const icon = (name) => {

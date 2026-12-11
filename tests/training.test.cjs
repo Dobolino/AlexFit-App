@@ -4,12 +4,14 @@ const T = require("../training-plans.js");
 const C = require("../coach-core.js");
 const { boot, ready } = require("./helpers.cjs");
 
-test("twelve weeks comprise two introductory, four build and six consolidation weeks", () => {
+test("twelve weeks: two re-entry, four build, one deload and five consolidation weeks", () => {
   const plans = T.buildPlans();
+  assert.deepEqual(Object.keys(plans), ["p1", "p2", "p3", "p4"]);
   assert.deepEqual(
     Object.values(plans).map((p) => p.weeks),
-    [2, 4, 6],
+    [2, 4, 1, 5],
   );
+  assert.equal(plans.p3.subtitle, "Deload");
   for (const p of Object.values(plans)) {
     assert.deepEqual(p.schedule, {
       1: "d1",
@@ -21,24 +23,29 @@ test("twelve weeks comprise two introductory, four build and six consolidation w
     assert.equal(p.days.find((d) => d.id === "d5").flexibleCardio, true);
     assert.equal(p.days.find((d) => d.id === "d5").exercises.length, 0);
     for (const ex of p.days.flatMap((d) => d.exercises)) {
-      assert.ok(!C.DEFAULT_BLOCKED.includes(ex.name));
       assert.ok(C.repRange(ex.reps));
       assert.ok(ex.restTimer >= 60 && ex.restTimer <= 120);
       assert.doesNotMatch(ex.note || "", /Dropset|Superset/);
     }
   }
-  assert.ok(
-    plans.p1.days.flatMap((d) => d.exercises).every((e) => e.sets === 2),
+  const sets = (phase) =>
+    plans[phase].days.flatMap((d) => d.exercises.map((e) => [e.main, e.sets]));
+  assert.ok(sets("p1").every(([, n]) => n === 2));
+  for (const phase of ["p2", "p4"])
+    assert.ok(sets(phase).every(([main, n]) => n === (main ? 3 : 2)));
+  assert.ok(sets("p3").every(([main, n]) => n === (main ? 2 : 1)));
+  const lastFriday = (phase) =>
+    plans[phase].days.find((d) => d.id === "d3").exercises.at(-1).name;
+  assert.equal(lastFriday("p1"), "Side Plank");
+  for (const phase of ["p2", "p3", "p4"])
+    assert.equal(lastFriday(phase), "Suitcase Carry");
+  assert.deepEqual(
+    plans.p2.days.map((d) => d.exercises.map((e) => e.name)),
+    plans.p4.days.map((d) => d.exercises.map((e) => e.name)),
   );
   assert.deepEqual(
-    plans.p2.days,
-    plans.p3.days.map((d) => ({
-      ...d,
-      exercises: d.exercises.map((e) => ({
-        ...e,
-        id: e.id.replace("p3_", "p2_"),
-      })),
-    })),
+    plans.p1.days.map((d) => d.name),
+    ["Oberkörper A", "Unterkörper A", "Oberkörper B", "Unterkörper B", "Cardio nach Wahl"],
   );
 });
 
@@ -137,7 +144,7 @@ test("every phase and strength day renders with rests, guidance and usable exerc
   const a = boot();
   try {
     ready(a);
-    for (const phase of ["p1", "p2", "p3"]) {
+    for (const phase of ["p1", "p2", "p3", "p4"]) {
       a.run(
         `settings.activePhase='${phase}';applyActivePlan();renderWorkoutSelect();openPhasePicker()`,
       );

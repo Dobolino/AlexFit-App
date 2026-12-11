@@ -251,6 +251,7 @@
         (h) =>
           h.dayId === id &&
           h.name === activeWorkoutDay.name &&
+          h.date >= (settings.cycleStart || "") &&
           h.date <= todayISO(),
       )
       .sort((a, b) => a.date.localeCompare(b.date))
@@ -262,10 +263,13 @@
         const compatible = old && (!saved.unit || saved.unit === ex.unit);
         return {
           ...s,
+          // Sessions before this plan's start are references, never start weights.
           weight:
             compatible && !ex.bw && Number(old.weight) > 0
               ? String(old.weight)
-              : "",
+              : !ex.bw && !compatible && ex.startKg
+                ? String(ex.startKg)
+                : "",
           reps:
             compatible && Number(old.seconds ?? old.reps) > 0
               ? String(old.seconds ?? old.reps)
