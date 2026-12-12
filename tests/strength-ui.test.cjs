@@ -275,7 +275,7 @@ test(
   "timed exercises retain interval controls and blocked exercises are never focused",
   appTest((a) => {
     a.run(
-      "workoutExercises=[{...getExDef('Dumbbell Shoulder Press'),setData:[{weight:'16',reps:'10',done:false}]},{...getExDef('Plank'),setData:[{weight:'',reps:'30',done:false}]}];renderWorkoutActive()",
+      "AF.state.blockedExercises.push('Dumbbell Shoulder Press');workoutExercises=[{...getExDef('Dumbbell Shoulder Press'),setData:[{weight:'16',reps:'10',done:false}]},{...getExDef('Plank'),setData:[{weight:'',reps:'30',done:false}]}];renderWorkoutActive()",
     );
     assert.equal(a.window.AF.strength.selected.ei, 1);
     assert.ok(
