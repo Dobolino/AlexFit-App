@@ -1,3 +1,5 @@
+// Kennung der App. Widget und gemeinsamer Ordner leiten sich davon ab.
+APP_ID = app.alexfit.ios
 // Deine Apple-Team-Nummer steht in ios-swift/Local.xcconfig (nicht in Git):
 // DEVELOPMENT_TEAM = XXXXXXXXXX
 #include? "../Local.xcconfig"

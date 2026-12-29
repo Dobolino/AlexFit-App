@@ -73,6 +73,8 @@ final class HealthSync {
         if feature == .daily { today = nil }
         problem = nil
     }
+    /// Schreiberlaubnis für eine Trainingssitzung. Das automatische Sichern bleibt, wie es ist.
+    func allowSession() async -> Bool { await ask(for: .workouts) && gateway.mayWrite(.strength(name: "")) }
     private func ask(for feature: HealthFeature) async -> Bool {
         guard gateway.isAvailable else { message = "Apple Health ist auf diesem Gerät nicht verfügbar."; return false }
         guard asking == nil else { return false }

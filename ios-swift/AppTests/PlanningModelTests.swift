@@ -11,7 +11,7 @@ import Testing
     let first = SetPosition(exercise: 0, set: 0)
 
     deinit { try? FileManager.default.removeItem(at: directory) }
-    private func open() throws -> AppState { try AppState(storeURL: directory.appending(path: "Test.store")) }
+    private func open() throws -> AppState { try AppState(storeURL: directory.appending(path: "Test.store"), signals: FakeSignals(), saveWidget: { _ in }) }
 
     @Test func planPainAndPauseSurviveARestart() throws {
         let state = try open()

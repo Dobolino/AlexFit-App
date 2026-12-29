@@ -9,6 +9,8 @@ import SwiftData
 final class DataStore {
     private(set) var data: AppData
     @ObservationIgnored private let context: ModelContext
+    /// Läuft nach jeder gespeicherten Änderung, auch wenn kein Bildschirm offen ist.
+    @ObservationIgnored var didChange: () -> Void = {}
 
     /// Öffnet den Speicher. Bei einem Fehler wird nichts gelöscht oder überschrieben.
     init(url: URL, today: Day = Day(.now)) throws {
@@ -50,6 +52,7 @@ final class DataStore {
             throw error
         }
         data = new
+        didChange()
     }
 
     private static func records(_ kind: RecordKind, in context: ModelContext) throws -> [StoredRecord] {

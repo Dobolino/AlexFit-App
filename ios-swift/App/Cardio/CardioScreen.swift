@@ -13,7 +13,7 @@ struct CardioScreen: View {
                 switch model.session?.status {
                 case nil: CardioSetup(state: state, today: today, form: $form)
                 case .running where model.asksToContinue: CardioRestart(model: model)
-                case .running, .paused: CardioLive(model: model)
+                case .running, .paused: CardioLive(model: model, signals: state.signals)
                 case .finished: CardioSummary(model: model)
                 }
             }
@@ -72,6 +72,11 @@ private struct CardioSetup: View {
                             }
                             if let intervals {
                                 Text("Dauert \(clock(intervals.rounds * intervals.workSeconds + (intervals.rounds - 1) * intervals.restSeconds)), nach dem letzten Intervall ist Schluss.").font(.subheadline).foregroundStyle(.secondary)
+                                Divider()
+                                Toggle(isOn: Binding(get: { state.signals.settings.intervals }, set: { isOn in Task { await state.signals.setIntervals(isOn) } })) {
+                                    Text("Wechsel melden, wenn das iPhone gesperrt ist").font(.subheadline)
+                                }
+                                .tint(.sea).disabled(state.signals.isAsking)
                             } else {
                                 Text("Belastung 1–3600 s, Erholung 0–3600 s, 1–100 Intervalle.").font(.subheadline).foregroundStyle(Color.flame)
                             }
@@ -205,6 +210,7 @@ private struct CardioRestart: View {
 
 private struct CardioLive: View {
     let model: CardioModel
+    let signals: SignalCenter
     @State private var asksToFinish = false
     @State private var wasRunning = false
 
@@ -266,7 +272,8 @@ private struct CardioLive: View {
                         Tile(value: "\(session.intervals.rounds - session.round)", title: "Weitere Intervalle")
                     }
                 }
-                Text("Solange dieser Bildschirm offen ist, bleibt das iPhone wach. Gesperrt läuft die Zeit weiter, aber noch ohne Signal.")
+                Text("Solange dieser Bildschirm offen ist, bleibt das iPhone wach. Gesperrt läuft die Zeit weiter"
+                    + (isFree ? "." : signals.settings.intervals ? ", und jeder Wechsel kommt als Mitteilung." : ", aber ohne Signal."))
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             .padding()

@@ -1,6 +1,6 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 6 fertig, als Nächstes Phase 7
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 7 fertig, als Nächstes Phase 8
 
 **Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs`, `Tools/generate-workout-fixtures.cjs` und `Tools/generate-progress-fixtures.cjs`.
 
@@ -263,25 +263,31 @@ Vier Tabs: **Heute** (Blau, `sun.max`), **Krafttraining** (Violett, `dumbbell`),
 
 ## 7. Mitteilungen und iPhone-Funktionen (Phase 7)
 
-| Funktion | Vorschlag |
-|---|---|
-| Trainingserinnerung | Lokale Mitteilung, Uhrzeit pro Tag, einzeln abschaltbar |
-| Ende der Satzpause | AlarmKit: kommt laut Apple auch bei Stummschaltung und Fokus |
-| Intervallwechsel | Lokale Mitteilungen, alle beim Start geplant |
-| Live-Aktivität | Übung, Satz, Restzeit; Restzeit zählt ohne laufende App |
-| Widget | Heutige Einheit, klein und mittel |
-| Siri und Kurzbefehle | App Intents: Training starten, Gewicht eintragen |
-| Vibration | Satzende und Timerende |
+Alles ist unter «Heute», Menü oben rechts, «Mitteilungen» einstellbar. Am Anfang ist nur die Live-Aktivität an. Jede Erlaubnis fragt AlexFit erst beim Einschalten der Funktion ab.
 
-- AlarmKit zeigt einen deutlichen Alarm, den man beendet. Für eine Satzpause passt das, für Intervalle alle 60 Sekunden wäre es störend.
-- **Schwachstelle:** Normale Mitteilungen bleiben bei Stummschaltung stumm, und ein Fokus kann sie zurückhalten. «Zeitkritische» Mitteilungen brauchen das bezahlte Konto.
-- **Mögliche Lösung:** Eine Trainingssitzung über HealthKit könnte die App bei gesperrtem Bildschirm aktiv halten. Dann könnte sie bei jedem Wechsel selbst vibrieren und die Live-Aktivität umschalten. Das teste ich zu Beginn von Phase 7 auf deinem iPhone.
-- Ohne diese Lösung kann die Live-Aktivität bei gesperrtem iPhone nicht selbst zum nächsten Intervall wechseln.
-- Fehlt die Erlaubnis für AlarmKit, kommt für die Satzpause eine normale Mitteilung.
+| Funktion | Umsetzung |
+|---|---|
+| Trainingserinnerung | Lokale Mitteilung, Uhrzeit pro Wochentag. Nur für geplante, noch offene Einheiten, 21 Tage im Voraus |
+| Ende der Satzpause | Aus, Mitteilung oder Wecker (AlarmKit). In der offenen App vibriert es nur |
+| Intervallwechsel | Lokale Mitteilungen, beim Start geplant, höchstens 42. Das Ende ist immer dabei |
+| Live-Aktivität | Übung, Satz, Restzeit, Tasten «Satz erledigt», «+30 s», «Weiter», bei Cardio «Pause» |
+| Intervalle gesperrt umschalten | Trainingssitzung über HealthKit hält die App aktiv. Braucht die Schreiberlaubnis von Apple Health |
+| Widget | Heutige Einheit klein, mit den zwei nächsten Tagen mittel |
+| Siri und Kurzbefehle | «Starte mein Training mit AlexFit», «Trage mein Gewicht in AlexFit ein» |
+
+- **21 Tage:** iOS nimmt höchstens 64 geplante Mitteilungen pro App an. Wer AlexFit drei Wochen lang nicht öffnet, bekommt danach keine Erinnerung mehr.
+- **Normale Mitteilungen** bleiben bei Stummschaltung stumm, und ein Fokus kann sie zurückhalten. «Zeitkritische» Mitteilungen brauchen das bezahlte Konto. Für die Satzpause gibt es darum den Wecker.
+- Ist der Wecker nicht erlaubt, kommt für die Satzpause eine normale Mitteilung.
+- Ein klingelnder Wecker verstummt nicht, wenn AlexFit im Hintergrund die Pause aufräumt. Er endet mit «Stopp» oder beim Öffnen von AlexFit.
+- Die Live-Aktivität wechselt am Ende der Satzpause ohne laufende App. Bei Intervallen zeigt sie danach die Zeit bis zum Schluss, ausser «Intervalle gesperrt umschalten» ist an.
+- **Aufbau:** `SignalCenter` leitet aus den Daten den gewünschten Stand ab und gibt nur Änderungen an iOS weiter. App und Widget teilen eine kleine Datei in der App-Gruppe mit den Titeln der nächsten Tage, keine Körper- oder Trainingswerte.
+- Beim ersten Start der Trainingssitzung öffnete iOS im Simulator einmal die Einstellungen. Sie läuft auch in der Pause weiter, weil sich vom Sperrbildschirm aus keine neue zuverlässig starten lässt.
+- **Gewicht über Siri** ist eine Zahl in kg ohne Einheit, sonst schlägt «Kurzbefehle» Gramm vor. Steht für heute schon ein Gewicht, fragt AlexFit vor dem Ersetzen.
+- **Eigene Kennung:** `APP_ID` in `Config/Local.xcconfig` ändert App, Widget und App-Gruppe zusammen.
 
 ## 8. Kostenlose Apple-ID
 
-Geprüft am 29.12.2026 in Apples Dokumentation, siehe Quellen. Vor Phase 6 nochmals geprüft: Apple Health geht mit dem kostenlosen Konto. Vor Phase 7 prüfe ich erneut.
+Geprüft am 29.12.2026 in Apples Dokumentation, siehe Quellen. Vor Phase 6 nochmals geprüft: Apple Health geht mit dem kostenlosen Konto. Vor Phase 7 erneut geprüft: Nichts davon braucht das bezahlte Konto. Offen bleibt der Test von AlarmKit, App-Gruppe und Kurzbefehlen auf dem iPhone.
 
 | Funktion | Kostenlos? |
 |---|---|

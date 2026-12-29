@@ -9,7 +9,8 @@ final class WorkoutModel {
     let store: DataStore
     var isPresented: Bool
     /// Vom Benutzer gewählter Satz. Ohne Auswahl gilt der nächste offene.
-    private var selection: SetPosition?
+    private var selection: SetPosition? { didSet { if selection != oldValue { didSelect() } } }
+    @ObservationIgnored var didSelect: () -> Void = {}
     private(set) var summary: WorkoutSummary?
     var message: String?
     /// Zählt abgelaufene Pausen und erledigte Sätze, damit das iPhone dazu vibriert.

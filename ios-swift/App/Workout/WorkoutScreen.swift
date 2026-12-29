@@ -116,6 +116,7 @@ struct WorkoutScreen: View {
                     Button(action: model.extendRest) { Text("+30 s").bigLabel() }.buttonStyle(.bordered).accessibilityLabel("30 Sekunden länger")
                     Button(action: model.skipRest) { Text("Weiter").bigLabel() }.buttonStyle(.borderedProminent)
                 }
+                RestSignalOffer(signals: state.signals)
             } else if let hold = model.hold {
                 CountdownPanel(title: "Halten", range: hold) {
                     Button(action: model.stopHold) { Text("Stopp").bigLabel() }.buttonStyle(.bordered)

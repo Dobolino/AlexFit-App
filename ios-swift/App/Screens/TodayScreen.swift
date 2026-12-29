@@ -42,6 +42,7 @@ struct TodayScreen: View {
                         Button("Krank melden", systemImage: "cross.case") { sheet = .sick }
                         Button("Ferien: Serie pausieren", systemImage: "beach.umbrella") { change { $0.pauseStreak(.holiday, from: today, today: today) } }
                     }
+                    Button("Mitteilungen", systemImage: "bell") { sheet = .signals }
                     Button("Apple Health", systemImage: "heart") { sheet = .health }
                     Button("Daten und Sicherung", systemImage: "externaldrive") { sheet = .data }
                 }
@@ -54,6 +55,11 @@ struct TodayScreen: View {
             case .data:
                 NavigationStack {
                     DataScreen(center: state.backups)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig", role: .confirm) { self.sheet = nil } } }
+                }
+            case .signals:
+                NavigationStack {
+                    SignalsScreen(signals: state.signals)
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig", role: .confirm) { self.sheet = nil } } }
                 }
             case .health:
@@ -188,7 +194,7 @@ struct TodayScreen: View {
 }
 
 private enum TodaySheet: String, Identifiable {
-    case data, health, sick, recovery
+    case data, health, signals, sick, recovery
     var id: String { rawValue }
 }
 

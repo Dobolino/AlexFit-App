@@ -5,7 +5,7 @@ import Testing
 @testable import AlexFit
 
 /// Ersatz für Apple Health. Merkt sich, was AlexFit schreibt und löscht.
-private final class FakeHealth: HealthGateway, @unchecked Sendable {
+final class FakeHealth: HealthGateway, @unchecked Sendable {
     var isAvailable = true
     var asked: [Set<HealthFeature>] = []
     var allowed = true
@@ -41,7 +41,7 @@ private final class FakeHealth: HealthGateway, @unchecked Sendable {
     private let fake = FakeHealth()
     let today = Day(.now)
     let longAgo = Date.now.addingTimeInterval(-86_400)
-    private func makeState() throws -> AppState { try AppState(storeURL: directory.appending(path: "Test.store"), gateway: fake) }
+    private func makeState() throws -> AppState { try AppState(storeURL: directory.appending(path: "Test.store"), gateway: fake, signals: FakeSignals(), saveWidget: { _ in }) }
 
     deinit { try? FileManager.default.removeItem(at: directory) }
 

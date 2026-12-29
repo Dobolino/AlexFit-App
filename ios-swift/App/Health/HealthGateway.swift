@@ -52,7 +52,9 @@ protocol HealthGateway: Sendable {
 }
 
 struct HealthKitGateway: HealthGateway {
-    private let store = HKHealthStore()
+    /// Apple empfiehlt einen einzigen Zugang für die ganze App.
+    static let store = HKHealthStore()
+    private var store: HKHealthStore { Self.store }
     private static let distances: [CardioType: HKQuantityType] = [
         .walking: HKQuantityType(.distanceWalkingRunning), .jogging: HKQuantityType(.distanceWalkingRunning),
         .cycling: HKQuantityType(.distanceCycling), .rowing: HKQuantityType(.distanceRowing),
@@ -114,7 +116,7 @@ struct HealthKitGateway: HealthGateway {
             var data = metadata(item.id), distance: [HKSample] = []
             switch item.content {
             case .cardio(let type, let meters):
-                configuration.activityType = Self.activity(type)
+                configuration.activityType = type.health
                 if let meters, let kind = Self.distances[type], store.authorizationStatus(for: kind) == .sharingAuthorized {
                     let parts = item.activeParts, seconds = parts.reduce(0) { $0 + $1.duration }
                     distance = parts.enumerated().map { index, part in
@@ -215,7 +217,7 @@ struct HealthKitGateway: HealthGateway {
 
     func workouts(since: Date) async throws -> [ForeignWorkout] {
         try await workouts(matching: HKQuery.predicateForSamples(withStart: since, end: nil)).compactMap { workout in
-            guard let type = CardioType.allCases.first(where: { Self.activity($0) == workout.workoutActivityType }) else { return nil }
+            guard let type = CardioType.allCases.first(where: { $0.health == workout.workoutActivityType }) else { return nil }
             return ForeignWorkout(id: workout.uuid.uuidString, type: type, start: workout.startDate, seconds: workout.duration,
                                   meters: Self.distances[type].flatMap { workout.statistics(for: $0)?.sumQuantity()?.doubleValue(for: .meter()) },
                                   heartRate: workout.statistics(for: HKQuantityType(.heartRate))?.averageQuantity()?.doubleValue(for: Self.bpm),
@@ -231,18 +233,9 @@ struct HealthKitGateway: HealthGateway {
         NSCompoundPredicate(andPredicateWithSubpredicates: [predicate, NSCompoundPredicate(notPredicateWithSubpredicate: HKQuery.predicateForObjects(from: .default()))])
     }
 
-    private static func activity(_ type: CardioType) -> HKWorkoutActivityType {
-        switch type {
-        case .walking: .walking
-        case .jogging: .running
-        case .cycling: .cycling
-        case .rowing: .rowing
-        case .hiit: .highIntensityIntervalTraining
-        }
-    }
     private static func name(_ type: HKWorkoutActivityType) -> String {
         if type == .traditionalStrengthTraining || type == .functionalStrengthTraining { return "Krafttraining" }
-        return CardioType.allCases.first { activity($0) == type }?.title ?? "Training"
+        return CardioType.allCases.first { $0.health == type }?.title ?? "Training"
     }
 }
 
@@ -255,5 +248,17 @@ extension DateInterval {
             end = part.end
         }
         return total
+    }
+}
+
+extension CardioType {
+    var health: HKWorkoutActivityType {
+        switch self {
+        case .walking: .walking
+        case .jogging: .running
+        case .cycling: .cycling
+        case .rowing: .rowing
+        case .hiit: .highIntensityIntervalTraining
+        }
     }
 }

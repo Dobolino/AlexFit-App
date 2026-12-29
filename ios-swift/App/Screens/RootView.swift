@@ -32,30 +32,26 @@ enum AppTab: String, CaseIterable {
 
 struct RootView: View {
     let state: AppState
-    @State private var tab: AppTab
     @State private var today = Day(.now)
     @Environment(\.scenePhase) private var scenePhase
 
-    init(state: AppState) {
-        self.state = state
-        // Eine unterbrochene Cardio-Einheit wartet auf deine Entscheidung.
-        _tab = State(initialValue: state.cardio.asksToContinue ? .cardio : .today)
-    }
+    private var tab: AppTab { state.navigation.tab }
 
     var body: some View {
         @Bindable var workout = state.workout
-        TabView(selection: $tab) {
+        @Bindable var navigation = state.navigation
+        TabView(selection: $navigation.tab) {
             Tab(AppTab.today.title, systemImage: AppTab.today.symbol, value: .today) {
-                TodayScreen(state: state, today: today, tab: $tab)
+                TodayScreen(state: state, today: today, tab: $navigation.tab)
             }
             Tab(AppTab.strength.title, systemImage: AppTab.strength.symbol, value: .strength) {
-                StrengthScreen(state: state, today: today, tab: $tab)
+                StrengthScreen(state: state, today: today, tab: $navigation.tab)
             }
             Tab(AppTab.cardio.title, systemImage: AppTab.cardio.symbol, value: .cardio) {
                 CardioScreen(state: state, today: today)
             }
             Tab(AppTab.progress.title, systemImage: AppTab.progress.symbol, value: .progress) {
-                ProgressScreen(state: state, today: today, tab: $tab)
+                ProgressScreen(state: state, today: today, tab: $navigation.tab)
             }
         }
         .tint(tab.color)
@@ -73,12 +69,21 @@ struct RootView: View {
         .onChange(of: state.cardio.isRunning && tab == .cardio, initial: true) { _, isActive in UIApplication.shared.isIdleTimerDisabled = isActive }
         .onChange(of: scenePhase) {
             today = Day(.now)
+            state.signals.setActive(scenePhase == .active)
             if scenePhase != .active { state.cardio.sync() } else { Task { await state.health.sync(); await state.health.refreshToday() } }
+        }
+        .task { state.signals.refresh(); await state.signals.checkPermissions() }
+        .onOpenURL { url in
+            switch url.host() {
+            case "strength": if workout.workout != nil { workout.isPresented = true }
+            case "cardio": workout.isPresented = false; navigation.tab = .cardio
+            default: navigation.tab = .today
+            }
         }
         // Neue, geänderte und gelöschte Einträge gleich mit Apple Health abgleichen.
         .task(id: HealthTrigger(entries: [state.store.data[.history], state.store.data[.cardio], state.store.data[.weights]])) { await state.health.sync() }
         .onChange(of: today) { try? state.store.update { $0.extendPhaseForSickness(today: today) } }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in today = Day(.now) }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in today = Day(.now); state.signals.refresh() }
     }
 }
 
