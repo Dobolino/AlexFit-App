@@ -28,6 +28,8 @@ public struct CardioSession: Hashable, Codable, Sendable {
     public let type: CardioType
     public let mode: Mode
     public let intervals: Intervals
+    /// Beginn in Millisekunden, zugleich die Kennung der Einheit.
+    public let startedAt: Int
     public private(set) var status = Status.running
     public private(set) var phase: Phase
     public private(set) var round = 1
@@ -48,7 +50,11 @@ public struct CardioSession: Hashable, Codable, Sendable {
         phase = intervals == nil ? .free : .work
         remainingMs = intervals.map { $0.workSeconds * 1000 } ?? 0
         anchor = now
+        startedAt = now
     }
+
+    /// Letzter gespeicherter Stand der laufenden Zeit.
+    public var lastSync: Int { anchor }
 
     /// Ende der laufenden Phase.
     public var phaseEndsAt: Int? { status == .running && mode == .intervals ? anchor + remainingMs : nil }
@@ -75,6 +81,9 @@ public struct CardioSession: Hashable, Codable, Sendable {
         sync(at: now)
         if status == .running { status = .paused }
     }
+
+    /// Hält beim letzten gespeicherten Stand an, zum Beispiel nach einem Neustart. Die Zeit seither zählt nicht.
+    public mutating func pauseAtLastSync() { if status == .running { status = .paused } }
 
     public mutating func resume(at now: Int) {
         guard status == .paused else { return }

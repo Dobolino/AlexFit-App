@@ -22,7 +22,7 @@ struct TodayScreen: View {
                     if let reason = data.pauseReason { PauseCard(reason: reason, sickDays: data.program(today: today).sickDays.count) { change { $0.resumeStreak() } } }
                     goals
                     WeekStrip(week: week, today: today, selected: $selected)
-                    if let entry = week.first(where: { $0.day == selected }), entry.day != today { dayCard(entry) }
+                    if let entry = week.first(where: { $0.day == selected ?? today }), entry.day != today || entry.state == .skipped { dayCard(entry) }
                     FocusCard(focus: data.todayFocus(on: today), today: today, isOnHold: Safety.isTrainingOnHold(reports: data.painReports),
                               lowRecovery: data.recovery.last { $0.date == today }?.isLow == true, hint: hint, action: perform,
                               skip: data.consistency(today: today).canSkip(today) && data.activeWorkout == nil ? { skipping = today } : nil)

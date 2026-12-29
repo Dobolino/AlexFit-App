@@ -15,6 +15,9 @@ extension Color {
     static let gold = Color(light: 0x946200, dark: 0xFBBF24)
     static let flame = Color(light: 0xC2410C, dark: 0xFB923C)
     static let done = Color(light: 0x15803D, dark: 0x4ADE80)
+    static let onBright = Color(light: 0xFFFFFF, dark: 0x080B10)
+    /// Kräftiges Türkis, auch als Text und Linie gut lesbar.
+    static let sea = Color(light: 0x0F766E, dark: 0x2DD4BF)
     /// Das Systemviolett wirkt fast wie Magenta. Dieses ist klar violett und in beiden Darstellungen gut lesbar.
     static let violet = Color(light: 0x6E3DEB, dark: 0x946BFF)
 }
@@ -31,6 +34,13 @@ extension Font {
 }
 
 /// Listen und Formulare in den Farben der Karten.
+private struct OnBright: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+    func body(content: Content) -> some View {
+        if isEnabled { content.foregroundStyle(Color.onBright) } else { content }
+    }
+}
+
 struct ThemedForm<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View { Form { Group { content }.listRowBackground(Color.card) }.screenBackground() }
@@ -150,6 +160,8 @@ extension View {
     func bigLabel() -> some View {
         font(.title3.weight(.bold).width(.condensed)).frame(maxWidth: .infinity, minHeight: 48)
     }
+    /// Schrift auf Türkis und Orange: hell weiss, dunkel fast schwarz. Weiss wäre auf den hellen Tönen kaum lesbar.
+    func onBright() -> some View { modifier(OnBright()) }
     /// Fläche mit feinem Rand, bewusst ohne Glas.
     func surface(_ color: Color = .card, radius: CGFloat = 16, border: Color = .line) -> some View {
         background(color, in: .rect(cornerRadius: radius))
@@ -158,15 +170,17 @@ extension View {
     /// Ruhiger Hintergrund eines Bildschirms, auch hinter Listen.
     func screenBackground() -> some View { scrollContentBackground(.hidden).background(Color.screen.ignoresSafeArea()) }
     /// Feste Leiste für die Haupttasten. Deckend, damit kein Text durch die Tasten scheint.
-    func actionBar(@ViewBuilder _ content: () -> some View) -> some View {
+    func actionBar(isHidden: Bool = false, @ViewBuilder _ content: () -> some View) -> some View {
         let content = content()
         return safeAreaInset(edge: .bottom, spacing: 0) {
-            content
-                .buttonBorderShape(.roundedRectangle(radius: 18))
-                .padding(.horizontal).padding(.top, 12).padding(.bottom, 8)
-                .frame(maxWidth: .infinity)
-                .background(Color.screen.ignoresSafeArea())
-                .overlay(alignment: .top) { Rectangle().fill(Color.line).frame(height: 1) }
+            if !isHidden {
+                content
+                    .buttonBorderShape(.roundedRectangle(radius: 18))
+                    .padding(.horizontal).padding(.top, 12).padding(.bottom, 8)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.screen.ignoresSafeArea())
+                    .overlay(alignment: .top) { Rectangle().fill(Color.line).frame(height: 1) }
+            }
         }
     }
     /// Kleine Überschrift in Grossbuchstaben.

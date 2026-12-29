@@ -1,10 +1,10 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2, 3 und 4 fertig, als Nächstes Phase 5
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 5 fertig, als Nächstes Phase 6
 
-**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs` und `Tools/generate-workout-fixtures.cjs`.
+**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs`, `Tools/generate-workout-fixtures.cjs` und `Tools/generate-progress-fixtures.cjs`.
 
-**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. «Daten» ist in «Heute» oben rechts erreichbar; Cardio und Fortschritt sind noch Platzhalter.
+**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. «Daten» ist in «Heute» oben rechts erreichbar.
 
 Vorlage ist die Web-App auf `main`, Commit `63fa4d5`, Version 2026.12.11.29. Wo README und Code sich widersprechen, gilt der Code. Beispiel: Die README nennt drei Phasen, der Code hat vier, darunter eine Deload-Woche.
 
@@ -321,6 +321,15 @@ Vibration, Stummschalter und Fokus, Alarme am echten Sperrbildschirm, deine Heal
 - Eine Vorlage speichert die tatsächliche Zahl der Sätze. Wird sie gelöscht, gilt für den Tag wieder der Plan der Phase.
 - «Flexible Reserve» lehnt auch Tage ab, die der Standardplan belegt.
 - Mindestens eine Übung bleibt immer im Training.
+
+### Abweichungen von der Web-App (Phase 5)
+
+- Kalorien und Muskelanteil lassen sich nicht erfassen. Alte Werte bleiben in den Daten erhalten.
+- Ein zweites Gewicht am selben Tag ersetzt das erste, mit Hinweis davor.
+- Der Kalender zeigt vergangene Tage ohne Training als «Kein Eintrag», nicht als verpasst.
+- Fotos werden auf etwa 800 Pixel verkleinert. Eine Obergrenze für die Anzahl gibt es nicht.
+- Der Bericht ist lesbarer Text zum Teilen.
+- Die Frage nach dem Neustart steht als eigene Ansicht im Tab «Cardio». Ein Hinweisfenster ging unter, wenn gleichzeitig ein Krafttraining lief.
 
 ## 10. Offene Fragen
 

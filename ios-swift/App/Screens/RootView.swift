@@ -24,7 +24,7 @@ enum AppTab: String, CaseIterable {
         switch self {
         case .today: .blue
         case .strength: .violet
-        case .cardio: .teal
+        case .cardio: .sea
         case .progress: .orange
         }
     }
@@ -32,9 +32,15 @@ enum AppTab: String, CaseIterable {
 
 struct RootView: View {
     let state: AppState
-    @State private var tab = AppTab.today
+    @State private var tab: AppTab
     @State private var today = Day(.now)
     @Environment(\.scenePhase) private var scenePhase
+
+    init(state: AppState) {
+        self.state = state
+        // Eine unterbrochene Cardio-Einheit wartet auf deine Entscheidung.
+        _tab = State(initialValue: state.cardio.asksToContinue ? .cardio : .today)
+    }
 
     var body: some View {
         @Bindable var workout = state.workout
@@ -45,8 +51,11 @@ struct RootView: View {
             Tab(AppTab.strength.title, systemImage: AppTab.strength.symbol, value: .strength) {
                 StrengthScreen(state: state, today: today, tab: $tab)
             }
-            ForEach([AppTab.cardio, .progress], id: \.self) { tab in
-                Tab(tab.title, systemImage: tab.symbol, value: tab) { UpcomingScreen(tab: tab) }
+            Tab(AppTab.cardio.title, systemImage: AppTab.cardio.symbol, value: .cardio) {
+                CardioScreen(state: state, today: today)
+            }
+            Tab(AppTab.progress.title, systemImage: AppTab.progress.symbol, value: .progress) {
+                ProgressScreen(state: state, today: today, tab: $tab)
             }
         }
         .tint(tab.color)
@@ -56,21 +65,24 @@ struct RootView: View {
         }
         .sensoryFeedback(.warning, trigger: state.workout.finishedRests)
         .task(id: state.workout.workout?.restEndsAt) { await state.workout.waitForRestEnd() }
-        .onChange(of: scenePhase) { today = Day(.now) }
+        .sensoryFeedback(.impact(weight: .heavy), trigger: state.cardio.phaseChanges)
+        .sensoryFeedback(.success, trigger: state.cardio.completions)
+        .task(id: CardioTick(session: state.cardio.session, isWaiting: state.cardio.asksToContinue)) { await state.cardio.waitForChange() }
+        // Ohne Signal bei gesperrtem Bildschirm soll man Wechsel wenigstens sehen können.
+        .onChange(of: state.cardio.isRunning && tab == .cardio, initial: true) { _, isActive in UIApplication.shared.isIdleTimerDisabled = isActive }
+        .onChange(of: scenePhase) {
+            today = Day(.now)
+            if scenePhase != .active { state.cardio.sync() }
+        }
         .onChange(of: today) { try? state.store.update { $0.extendPhaseForSickness(today: today) } }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in today = Day(.now) }
     }
 }
 
-/// Platzhalter bis zur jeweiligen Phase.
-private struct UpcomingScreen: View {
-    let tab: AppTab
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView("Noch nicht gebaut", systemImage: tab.symbol, description: Text("«\(tab.title)» folgt nach deinem OK."))
-                .navigationTitle(tab.title)
-        }
-    }
+/// Löst nach jeder Änderung das Warten auf den nächsten Wechsel neu aus.
+private struct CardioTick: Equatable {
+    let session: CardioSession?
+    let isWaiting: Bool
 }
 
 private extension View {

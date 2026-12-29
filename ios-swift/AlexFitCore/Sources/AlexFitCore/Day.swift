@@ -43,6 +43,14 @@ public struct Day: Hashable, Comparable, Sendable {
     /// `YYYY-MM`
     public var monthKey: String { String(iso.prefix(7)) }
 
+    public var firstOfMonth: Day { self + (1 - components.day) }
+    public var daysInMonth: Int { Self.length(month: components.month, year: components.year) }
+    /// Der Erste eines früheren oder späteren Monats.
+    public func month(adding months: Int) -> Day {
+        let parts = components, index = parts.year * 12 + parts.month - 1 + months
+        return Day(number: Self.number(year: index / 12, month: index % 12 + 1, day: 1))
+    }
+
     public static func + (day: Day, days: Int) -> Day { Day(number: day.number + days) }
     public static func < (lhs: Day, rhs: Day) -> Bool { lhs.number < rhs.number }
     /// Anzahl Tage von `self` bis `other`.

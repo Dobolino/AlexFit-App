@@ -34,11 +34,13 @@ final class AppState {
     let store: DataStore
     let backups: BackupCenter
     let workout: WorkoutModel
+    let cardio: CardioModel
 
     init(storeURL: URL = DataStore.defaultURL) throws {
         store = try DataStore(url: storeURL)
         backups = BackupCenter(store: store, directory: storeURL.deletingLastPathComponent())
         workout = WorkoutModel(store: store)
+        cardio = CardioModel(store: store)
         try? store.update { $0.extendPhaseForSickness(today: Day(.now)) }
     }
 
