@@ -1,0 +1,7 @@
+# Lokale und private Dateien
+Local.xcconfig
+*Backup*.json
+xcuserdata/
+DerivedData/
+.build/
+.DS_Store
