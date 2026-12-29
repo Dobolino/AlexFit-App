@@ -227,6 +227,7 @@ const displayNames = slice("strength-ui.js", "const names = ", "};");
 const compact = (e) => ({ name: e.name, muscle: e.muscle, sets: e.sets, reps: e.reps, bw: e.bw, restTimer: e.restTimer, unit: e.unit, targetSeconds: e.targetSeconds, weightBasis: e.weightBasis, note: e.note, main: e.main, startKg: e.startKg });
 const archived = new Map(); for (const p of Object.values(gym)) for (const d of p.days) for (const e of d.exercises) if (!archived.has(e.name)) archived.set(e.name, compact(e));
 const catalog = {
+  legacyNames: slice("index.html", "const LEGACY_NAME_MAP=", "};"),
   library: library.map((e) => ({ id: e.id, ...compact(e) })), archived: [...archived.values()], alternatives, displayNames,
   muscles: get("EXERCISE_MUSCLES"), muscleLabels: get("MUSCLE_LABELS"), info: get("EXERCISE_INFO"), videos: get("EXERCISE_VIDEOS"), videoNotes: get("Object.fromEntries(Object.entries(EXERCISE_VIDEO_META).map(([k,v])=>[k,{publisher:v.publisher,note:v.variantNote}]))"),
   warmup: get("WARMUP"), cooldown: get("COOLDOWN"),

@@ -1,8 +1,10 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phase 2 fertig, als Nächstes Phase 3
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 und 3 fertig, als Nächstes Phase 4a
 
-**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`.
+**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs` und `Tools/generate-backup-fixtures.cjs`.
+
+**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. Bis Phase 4 zeigt die App nur den vorläufigen Bildschirm «Daten».
 
 Vorlage ist die Web-App auf `main`, Commit `63fa4d5`, Version 2026.12.11.29. Wo README und Code sich widersprechen, gilt der Code. Beispiel: Die README nennt drei Phasen, der Code hat vier, darunter eine Deload-Woche.
 
@@ -137,6 +139,7 @@ Diese Regeln kommen in ein eigenes Swift-Paket `AlexFitCore` ohne Oberfläche.
 **Bewusste Abweichungen**
 
 - Fehlen bei einem gespeicherten Satz die Wiederholungen ganz, wertet die Web-App das Ziel als erreicht. AlexFitCore tut das nicht und schlägt dann kein höheres Gewicht vor. Das betrifft nur veränderte Sicherungen.
+- Beim Hinzufügen einer Sicherung lässt die Web-App unbekannte Felder weg. Die iPhone-App behält sie. Alte deutsche Übungsnamen übersetzt sie sofort, die Web-App nur bei «Alles ersetzen».
 - Die Kalenderwoche fehlt im Paket. Die Web-App braucht sie nur für Rezepte. Dort ist sie 2027 ab dem 4. Januar um eins zu hoch.
 
 ## 4. Aufbau
@@ -159,17 +162,15 @@ ios-swift/
 
 ### Speicher
 
-| Bereich | Inhalt |
-|---|---|
-| Einheiten | Training, Übungen, Sätze mit Zielbereich und geplanter Satzzahl |
-| Cardio | Einträge mit Quelle |
-| Körper | Gewicht, Körperfett, Bauchumfang |
-| Befinden | Erholung und Beschwerden |
-| Plan | Phase, Wochenplan, Verschiebungen, Vorlagen, Sperren, Hantelstufen |
-| Laufend | aktive Kraft- oder Cardio-Einheit |
-| Health | Verknüpfung zwischen App-Eintrag und Health-Eintrag |
-| Archiv | unbekannte und weggelassene Backup-Felder, unverändert |
+Der ganze Stand hat dieselbe Form wie eine Sicherung der Web-App. So geht beim Import und Export kein Feld verloren. SwiftData speichert ihn in zwei Tabellen:
 
+| Tabelle | Inhalt |
+|---|---|
+| `StoredRecord` | je ein Datensatz pro Training, Cardio, Gewicht, Erholung, Foto und Vorlage |
+| `StoredValue` | je ein Datensatz für Einstellungen, Plan und Beschwerden, laufendes Training, Zusätze der iPhone-App und unbekannte Bereiche |
+
+- **Ein Weg für Änderungen:** Alles läuft über `DataStore.update`. Geschrieben wird nur, was sich geändert hat, und zwar sofort. Bei einem Fehler bleibt der alte Stand.
+- **Beschädigter Speicher:** Lässt er sich nicht öffnen, zeigt die App das an und überschreibt nichts.
 - **Laufende Einheit:** Jede Änderung wird sofort gespeichert, nicht erst am Ende.
 - **Timer:** Gespeichert wird der Endzeitpunkt, nicht die Restzeit. So stimmt die Zeit auch nach Sperre oder Neustart.
 - **Tage:** Ein Trainingstag bleibt ein reines Datum. So verschiebt ihn keine Zeitzone.
@@ -179,9 +180,9 @@ ios-swift/
 
 1. Datei auswählen.
 2. Prüfen: Format, Datumswerte, Gewichte, Übungen, Cardio-Arten. Bei Fehlern wird nichts gespeichert, und die App nennt die Stelle.
-3. Vorschau: Anzahl neu, bereits vorhanden und nicht lesbar, pro Bereich.
+3. Vorschau: Anzahl neu, doppelt und unvollständig, pro Bereich. Doppelt heisst: schon auf dem iPhone oder mehrfach in der Datei.
 4. Wählen: **Hinzufügen** oder **Alles ersetzen**.
-5. Vor dem Import legt die App automatisch eine Sicherung an. «Rückgängig» stellt sie wieder her.
+5. Vor dem Import legt die App automatisch eine Sicherung an. «Rückgängig» stellt genau diesen Stand wieder her. Hast du seither etwas geändert, warnt die App vorher.
 
 Doppelte Einträge erkennt die App wie die Web-App: Training an der Kennung oder an Datum und Name, Gewicht am Datum, Cardio an Datum, Art und Dauer.
 

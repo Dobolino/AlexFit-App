@@ -25,6 +25,8 @@ public struct ExerciseCatalog: Decodable, Sendable {
     public let muscleLabels: [String: String]
     public let info: [String: Info]
     public let videoNotes: [String: VideoNote]
+    /// Frühere deutsche Übungsnamen und ihr heutiger Schlüssel
+    let legacyNames: [String: String]
     public let warmup: [String]
     public let cooldown: [String]
     private let alternatives: [[String]]

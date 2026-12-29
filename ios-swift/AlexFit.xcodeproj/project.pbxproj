@@ -1,0 +1,41 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		AF0000000000000000000001 = {isa = PBXBuildFile; productRef = AF0000000000000000000002; };
+		AF0000000000000000000003 = {isa = PBXBuildFile; productRef = AF0000000000000000000004; };
+		AF0000000000000000000005 = {isa = PBXContainerItemProxy; containerPortal = AF0000000000000000000006; proxyType = 1; remoteGlobalIDString = AF0000000000000000000007; remoteInfo = AlexFit; };
+		AF0000000000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AlexFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF0000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AlexFitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/App.xcconfig; sourceTree = "<group>"; };
+		AF000000000000000000000B = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		AF000000000000000000000C = {isa = PBXFileSystemSynchronizedRootGroup; path = AppTests; sourceTree = "<group>"; };
+		AF000000000000000000000D = {isa = PBXGroup; children = (AF000000000000000000000B, AF000000000000000000000C, AF000000000000000000000A, AF000000000000000000000E); sourceTree = "<group>"; };
+		AF000000000000000000000E = {isa = PBXGroup; children = (AF0000000000000000000008, AF0000000000000000000009); name = Products; sourceTree = "<group>"; };
+		AF000000000000000000000F = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AF0000000000000000000010 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (AF0000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
+		AF0000000000000000000011 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AF0000000000000000000012 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AF0000000000000000000013 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (AF0000000000000000000003); runOnlyForDeploymentPostprocessing = 0; };
+		AF0000000000000000000014 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AF0000000000000000000007 = {isa = PBXNativeTarget; buildConfigurationList = AF0000000000000000000015; buildPhases = (AF000000000000000000000F, AF0000000000000000000010, AF0000000000000000000011); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (AF000000000000000000000B); name = AlexFit; packageProductDependencies = (AF0000000000000000000002); productName = AlexFit; productReference = AF0000000000000000000008; productType = "com.apple.product-type.application"; };
+		AF0000000000000000000017 = {isa = PBXNativeTarget; buildConfigurationList = AF0000000000000000000018; buildPhases = (AF0000000000000000000012, AF0000000000000000000013, AF0000000000000000000014); buildRules = (); dependencies = (AF0000000000000000000016); fileSystemSynchronizedGroups = (AF000000000000000000000C); name = AlexFitTests; packageProductDependencies = (AF0000000000000000000004); productName = AlexFitTests; productReference = AF0000000000000000000009; productType = "com.apple.product-type.bundle.unit-test"; };
+		AF0000000000000000000016 = {isa = PBXTargetDependency; target = AF0000000000000000000007; targetProxy = AF0000000000000000000005; };
+		AF0000000000000000000006 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2700; }; buildConfigurationList = AF0000000000000000000019; developmentRegion = de; hasScannedForEncodings = 0; knownRegions = (de, Base); mainGroup = AF000000000000000000000D; minimizedProjectReferenceProxies = 1; packageReferences = (AF000000000000000000001A); preferredProjectObjectVersion = 77; productRefGroup = AF000000000000000000000E; projectDirPath = ""; projectRoot = ""; targets = (AF0000000000000000000007, AF0000000000000000000017); };
+		AF000000000000000000001A = {isa = XCLocalSwiftPackageReference; relativePath = AlexFitCore; };
+		AF0000000000000000000002 = {isa = XCSwiftPackageProductDependency; productName = AlexFitCore; };
+		AF0000000000000000000004 = {isa = XCSwiftPackageProductDependency; productName = AlexFitCore; };
+		AF000000000000000000001B = {isa = XCBuildConfiguration; baseConfigurationReference = AF000000000000000000000A; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.0; SDKROOT = iphoneos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; DEVELOPMENT_LANGUAGE = de; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		AF000000000000000000001C = {isa = XCBuildConfiguration; baseConfigurationReference = AF000000000000000000000A; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.0; SDKROOT = iphoneos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; DEVELOPMENT_LANGUAGE = de; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+		AF000000000000000000001D = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = AlexFit; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; PRODUCT_BUNDLE_IDENTIFIER = app.alexfit.ios; PRODUCT_NAME = "$(TARGET_NAME)"; }; name = Debug; };
+		AF000000000000000000001E = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = AlexFit; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; PRODUCT_BUNDLE_IDENTIFIER = app.alexfit.ios; PRODUCT_NAME = "$(TARGET_NAME)"; }; name = Release; };
+		AF000000000000000000001F = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AlexFit.app/AlexFit"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = app.alexfit.ios.tests; PRODUCT_NAME = "$(TARGET_NAME)"; }; name = Debug; };
+		AF0000000000000000000020 = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AlexFit.app/AlexFit"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = app.alexfit.ios.tests; PRODUCT_NAME = "$(TARGET_NAME)"; }; name = Release; };
+		AF0000000000000000000019 = {isa = XCConfigurationList; buildConfigurations = (AF000000000000000000001B, AF000000000000000000001C); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		AF0000000000000000000015 = {isa = XCConfigurationList; buildConfigurations = (AF000000000000000000001D, AF000000000000000000001E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		AF0000000000000000000018 = {isa = XCConfigurationList; buildConfigurations = (AF000000000000000000001F, AF0000000000000000000020); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = AF0000000000000000000006;
+}

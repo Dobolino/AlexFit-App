@@ -1,0 +1,3 @@
+// Deine Apple-Team-Nummer steht in ios-swift/Local.xcconfig (nicht in Git):
+// DEVELOPMENT_TEAM = XXXXXXXXXX
+#include? "../Local.xcconfig"

@@ -61,6 +61,12 @@ public struct WorkoutDraft: Hashable, Codable, Sendable {
     /// Datum der Einheit, aus der Gewicht und Wiederholungen stammen.
     public var prefilledFrom: Day?
 
+    /// Stellt ein gespeichertes Training wieder her.
+    public init(dayID: String, name: String, phase: PhaseID, exercises: [DraftExercise], prefilledFrom: Day? = nil) {
+        self.dayID = dayID; self.name = name; self.phase = phase
+        self.exercises = exercises; self.prefilledFrom = prefilledFrom
+    }
+
     /// Startet einen Trainingstag. Vorbelegt wird nur aus der letzten gleichen Einheit des laufenden Zyklus.
     /// - Parameter exercises: eigener Standardplan, sonst gilt der Plan der Phase.
     public init(
