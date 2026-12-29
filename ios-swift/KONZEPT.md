@@ -1,6 +1,8 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · Phase 1 · Status: **wartet auf Freigabe**
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phase 2 fertig, als Nächstes Phase 3
+
+**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`.
 
 Vorlage ist die Web-App auf `main`, Commit `63fa4d5`, Version 2026.12.11.29. Wo README und Code sich widersprechen, gilt der Code. Beispiel: Die README nennt drei Phasen, der Code hat vier, darunter eine Deload-Woche.
 
@@ -130,7 +132,12 @@ Diese Regeln kommen in ein eigenes Swift-Paket `AlexFitCore` ohne Oberfläche.
 - `coach-core.js` und `training-plans.js` laufen direkt im Swift-Test, über Apples JavaScriptCore. Swift und JavaScript erhalten dieselben erfundenen Eingaben und müssen dasselbe liefern.
 - Verschieben, Vorbelegung, Serie und Bestwerte stecken im Code der Web-Oberfläche. Dafür startet ein Skript die echte Web-App mit deren vorhandener Testumgebung und speichert die Ergebnisse als Vergleichsdatei.
 - Geprüft werden auch Grenzfälle: Monats- und Jahreswechsel, Sommerzeit, Rundung, leere Werte.
-- Die Tests nennen den Web-Commit. Ändert sich die Web-App später, zeigt der Vergleich Abweichungen.
+- Die Vergleichsdaten enthalten Prüfsummen der verwendeten Web-Dateien. Ändert sich die Web-App später, schlägt ein Test an.
+
+**Bewusste Abweichungen**
+
+- Fehlen bei einem gespeicherten Satz die Wiederholungen ganz, wertet die Web-App das Ziel als erreicht. AlexFitCore tut das nicht und schlägt dann kein höheres Gewicht vor. Das betrifft nur veränderte Sicherungen.
+- Die Kalenderwoche fehlt im Paket. Die Web-App braucht sie nur für Rezepte. Dort ist sie 2027 ab dem 4. Januar um eins zu hoch.
 
 ## 4. Aufbau
 

@@ -1,0 +1,2669 @@
+{
+ "library": [
+  {
+   "id": "lib_b1",
+   "name": "Dumbbell Bench Press",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_b2",
+   "name": "Dumbbell Flyes",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_b3",
+   "name": "Push-ups (Reebok Deck)",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10–12",
+   "bw": true
+  },
+  {
+   "id": "lib_b5",
+   "name": "Incline Dumbbell Press (Reebok Deck)",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_b6",
+   "name": "Decline Push-ups (Reebok Deck)",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10–15",
+   "bw": true
+  },
+  {
+   "id": "lib_b7",
+   "name": "Dumbbell Squeeze Press",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_b8",
+   "name": "Single-Arm Dumbbell Press",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10 je Seite"
+  },
+  {
+   "id": "lib_b9",
+   "name": "Dumbbell Around the World",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_b4",
+   "name": "Bench Dips",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "10–15",
+   "bw": true
+  },
+  {
+   "id": "lib_r1",
+   "name": "Single-Arm Dumbbell Row",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_r2",
+   "name": "Double-Arm Dumbbell Row",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_r3",
+   "name": "Pull-ups / Negative Pull-ups",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "6–8",
+   "bw": true
+  },
+  {
+   "id": "lib_r4",
+   "name": "Renegade Row",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "8–10 je Seite"
+  },
+  {
+   "id": "lib_r5",
+   "name": "Superman Hold",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "8–10",
+   "bw": true
+  },
+  {
+   "id": "lib_r6",
+   "name": "Reverse Snow Angels",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "12–15",
+   "bw": true
+  },
+  {
+   "id": "lib_r7",
+   "name": "Seal Row (Reebok Deck)",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_r8",
+   "name": "Dumbbell Pullover",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_s1",
+   "name": "Dumbbell Shoulder Press",
+   "muscle": "Schultern",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_s2",
+   "name": "Lateral Raises",
+   "muscle": "Schultern",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_s3",
+   "name": "Front Raises",
+   "muscle": "Schultern",
+   "sets": 2,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_s4",
+   "name": "Arnold Press",
+   "muscle": "Schultern",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_s5",
+   "name": "Reverse Flyes (Dumbbells)",
+   "muscle": "Schultern",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_bi1",
+   "name": "Dumbbell Curls",
+   "muscle": "Bizeps",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_bi2",
+   "name": "Hammer Curls",
+   "muscle": "Bizeps",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_bi3",
+   "name": "Concentration Curls",
+   "muscle": "Bizeps",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_tr1",
+   "name": "Overhead Triceps Extension",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_tr2",
+   "name": "Dumbbell Kickbacks",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_c1",
+   "name": "Plank",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "30–45s",
+   "bw": true
+  },
+  {
+   "id": "lib_c2",
+   "name": "Ab Wheel Rollouts",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "8–10",
+   "bw": true
+  },
+  {
+   "id": "lib_c3",
+   "name": "Dead Bug",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "8 je Seite",
+   "bw": true
+  },
+  {
+   "id": "lib_c4",
+   "name": "Oblique Crunch",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "15–20",
+   "bw": true
+  },
+  {
+   "id": "lib_c5",
+   "name": "Dumbbell Russian Twist",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "15 je Seite"
+  },
+  {
+   "id": "lib_c6",
+   "name": "Dumbbell Crunch",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "15–20"
+  },
+  {
+   "id": "lib_c7",
+   "name": "Dumbbell Side Bend",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "15 je Seite"
+  },
+  {
+   "id": "lib_c8",
+   "name": "Mountain Climbers",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "20 je Seite",
+   "bw": true
+  },
+  {
+   "id": "lib_c9",
+   "name": "Bicycle Crunches",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "15 je Seite",
+   "bw": true
+  },
+  {
+   "id": "lib_c10",
+   "name": "Bird Dog",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "10 je Seite",
+   "bw": true
+  },
+  {
+   "id": "lib_c11",
+   "name": "Russian Twist",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "15 je Seite",
+   "bw": true
+  },
+  {
+   "id": "lib_c12",
+   "name": "Suitcase Carry",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "30s je Seite"
+  },
+  {
+   "id": "lib_c13",
+   "name": "Weighted Plank",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "30–45s"
+  },
+  {
+   "id": "lib_c14",
+   "name": "Side Plank",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "30s je Seite",
+   "bw": true
+  },
+  {
+   "id": "lib_l1",
+   "name": "Dumbbell Squats",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_l2",
+   "name": "Bulgarian Split Squat",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "8 je Seite"
+  },
+  {
+   "id": "lib_l3",
+   "name": "Dumbbell Lunges",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "10 je Seite"
+  },
+  {
+   "id": "lib_l4",
+   "name": "Goblet Squat",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_l5",
+   "name": "Step-ups (Reebok Deck)",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "10 je Seite"
+  },
+  {
+   "id": "lib_l6",
+   "name": "Reverse Lunges",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "10 je Seite"
+  },
+  {
+   "id": "lib_l7",
+   "name": "Romanian Deadlift",
+   "muscle": "Hinterschenkel",
+   "sets": 3,
+   "reps": "10–12"
+  },
+  {
+   "id": "lib_l8",
+   "name": "Glute Bridge",
+   "muscle": "Gesäß",
+   "sets": 3,
+   "reps": "15–20",
+   "bw": true
+  },
+  {
+   "id": "lib_l9",
+   "name": "Hip Thrust",
+   "muscle": "Gesäß",
+   "sets": 3,
+   "reps": "12–15"
+  },
+  {
+   "id": "lib_l10",
+   "name": "Standing Calf Raises",
+   "muscle": "Waden",
+   "sets": 3,
+   "reps": "15–20",
+   "bw": true
+  },
+  {
+   "id": "lib_l11",
+   "name": "Single-Leg Calf Raises",
+   "muscle": "Waden",
+   "sets": 3,
+   "reps": "12 je Seite",
+   "bw": true
+  },
+  {
+   "id": "coach_p4_d4_2",
+   "name": "Reverse Dumbbell Lunges",
+   "muscle": "Quadrizeps",
+   "sets": 2,
+   "reps": "8–12 je Seite",
+   "restTimer": 120,
+   "note": "Rückwärts aussteigen. Beide Seiten ergeben einen Satz; Pause danach.",
+   "main": false
+  },
+  {
+   "id": "coach_p4_d4_4",
+   "name": "Hanging Leg Raises",
+   "muscle": "Core",
+   "sets": 2,
+   "reps": "8–12",
+   "bw": true,
+   "restTimer": 60,
+   "note": "An der Klimmzugstange, Kopf neutral. Start mit Knie anziehen, später gestreckte Beine. Alternative: Reverse Crunch am Boden.",
+   "main": false
+  },
+  {
+   "id": "coach_p4_d2_1",
+   "name": "Neutral-Grip Dumbbell Bench Press",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "8–12",
+   "restTimer": 120,
+   "note": "Flache Bank, Handflächen zueinander. Variante: Schrägbankdrücken auf dem Reebok Deck.",
+   "main": true
+  },
+  {
+   "id": "coach_p4_d3_0",
+   "name": "Stationary Dumbbell Split Squat",
+   "muscle": "Quadrizeps",
+   "sets": 3,
+   "reps": "8–12 je Seite",
+   "restTimer": 120,
+   "note": "Beide Füsse am Boden, kein Bulgarian Split Squat. Beide Seiten ergeben einen Satz; Pause danach.",
+   "main": true
+  },
+  {
+   "id": "coach_p4_d3_1",
+   "name": "Weighted Glute Bridge",
+   "muscle": "Gesäß",
+   "sets": 3,
+   "reps": "10–15",
+   "restTimer": 90,
+   "weightBasis": "external",
+   "note": "Am Boden; eine gepolsterte Hantel auf der Hüfte. Gewicht dieser einen Hantel erfassen.",
+   "main": true
+  },
+  {
+   "id": "coach_legacy_floor_press",
+   "name": "Close-Grip Dumbbell Floor Press",
+   "muscle": "Trizeps",
+   "sets": 2,
+   "reps": "10–15",
+   "restTimer": 90,
+   "note": "Am Boden, neutraler Griff, Oberarme nicht stark abspreizen."
+  }
+ ],
+ "archived": [
+  {
+   "name": "Bankdrücken",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10",
+   "restTimer": 120,
+   "note": "Schulterblätter zusammenziehen, Ellbogen 45–75°."
+  },
+  {
+   "name": "Kurzhantel Bankdrücken",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "10–12",
+   "restTimer": 120,
+   "note": "Volle Bewegungsamplitude."
+  },
+  {
+   "name": "Schrägbank KH Drücken",
+   "muscle": "Brust oben",
+   "sets": 3,
+   "reps": "10–12",
+   "restTimer": 120,
+   "note": "Bank 30–45°, Schulterblätter aktiv."
+  },
+  {
+   "name": "Shoulder Press Maschine",
+   "muscle": "Schultern",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Nicht ins Hohlkreuz fallen."
+  },
+  {
+   "name": "KH Schulterdrücken",
+   "muscle": "Schultern",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Handflächen nach vorne, Ellbogen leicht vorne."
+  },
+  {
+   "name": "KH Seitheben",
+   "muscle": "Schultern seitl.",
+   "sets": 3,
+   "reps": "15",
+   "restTimer": 90,
+   "note": "Daumen leicht nach unten, Ellbogen minimal gebeugt."
+  },
+  {
+   "name": "Trizeps Pushdown",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "15",
+   "restTimer": 90,
+   "note": "Ellbogen bleiben nah am Körper."
+  },
+  {
+   "name": "Trizeps Maschine",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "15",
+   "restTimer": 90,
+   "note": "Volle Streckung, langsam zurück."
+  },
+  {
+   "name": "Latzug",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "10–12",
+   "restTimer": 120,
+   "note": "Brust zur Stange, Schulterblätter zusammen."
+  },
+  {
+   "name": "Klimmzüge",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "6–10",
+   "bw": true,
+   "restTimer": 120,
+   "note": "Schulterblätter erst aktivieren."
+  },
+  {
+   "name": "Seated Row Maschine",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 120,
+   "note": "Rücken gerade, Ellbogen nah am Körper."
+  },
+  {
+   "name": "KH Rudern",
+   "muscle": "Rücken",
+   "sets": 3,
+   "reps": "10",
+   "restTimer": 120,
+   "note": "Stützhand auf Bank, Rücken parallel."
+  },
+  {
+   "name": "Face Pull",
+   "muscle": "Hintere Schulter",
+   "sets": 3,
+   "reps": "15",
+   "restTimer": 90,
+   "note": "Seil zur Stirn, Ellbogen hoch."
+  },
+  {
+   "name": "Reverse Pec Deck",
+   "muscle": "Hintere Schulter",
+   "sets": 3,
+   "reps": "15",
+   "restTimer": 90,
+   "note": "Arme leicht gebeugt, aus hinterer Schulter."
+  },
+  {
+   "name": "EZ-Bar Curl",
+   "muscle": "Bizeps",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Ellbogen fest, kein Ausweichen."
+  },
+  {
+   "name": "KH Curl",
+   "muscle": "Bizeps",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Abwechselnd, Ellbogen fixiert."
+  },
+  {
+   "name": "Kniebeuge",
+   "muscle": "Beine",
+   "sets": 3,
+   "reps": "10",
+   "restTimer": 120,
+   "note": "Knie über Zehen, Rücken gerade."
+  },
+  {
+   "name": "Leg Press",
+   "muscle": "Beine",
+   "sets": 4,
+   "reps": "12",
+   "restTimer": 120,
+   "note": "Füsse schulterbreit, Knie nicht überstrecken."
+  },
+  {
+   "name": "Leg Curl",
+   "muscle": "Oberschenkel hinten",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Volle Amplitude."
+  },
+  {
+   "name": "Leg Extension",
+   "muscle": "Oberschenkel vorne",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Volle Streckung."
+  },
+  {
+   "name": "Hip Thrust Maschine",
+   "muscle": "Gesäss",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Kinn zur Brust, Gesäss maximal anspannen."
+  },
+  {
+   "name": "Calf Raise Maschine",
+   "muscle": "Waden",
+   "sets": 4,
+   "reps": "15",
+   "restTimer": 60,
+   "note": "Im oberen Punkt 1s halten."
+  },
+  {
+   "name": "Planke",
+   "muscle": "Core",
+   "sets": 3,
+   "reps": "45s",
+   "bw": true,
+   "restTimer": 60,
+   "note": "Körper gerade wie ein Brett."
+  },
+  {
+   "name": "Dips / Assisted Dips",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "10",
+   "bw": true,
+   "restTimer": 90,
+   "note": "Aufrecht für Trizeps-Fokus."
+  },
+  {
+   "name": "Pec Deck",
+   "muscle": "Brust",
+   "sets": 3,
+   "reps": "12–15",
+   "restTimer": 90,
+   "note": "Volle Streckung am Anfang, Squeeze am Ende."
+  },
+  {
+   "name": "Hammer Curl",
+   "muscle": "Bizeps",
+   "sets": 3,
+   "reps": "12",
+   "restTimer": 90,
+   "note": "Neutral Grip, Ellbogen fixiert."
+  },
+  {
+   "name": "Ruder Intervalle",
+   "muscle": "Ausdauer",
+   "sets": 5,
+   "reps": "2 Min / 1 Min Pause",
+   "bw": true,
+   "restTimer": 0,
+   "note": "Beine zuerst, dann Rücken, dann Arme."
+  },
+  {
+   "name": "Crosstrainer",
+   "muscle": "Ausdauer",
+   "sets": 1,
+   "reps": "20 Min",
+   "bw": true,
+   "restTimer": 0,
+   "note": "Moderate Intensität, Herzfrequenz 130–150."
+  },
+  {
+   "name": "Skull Crushers",
+   "muscle": "Trizeps",
+   "sets": 3,
+   "reps": "10–12",
+   "restTimer": 90,
+   "note": "Ellbogen zeigen zur Decke."
+  },
+  {
+   "name": "Hack Squat",
+   "muscle": "Beine",
+   "sets": 3,
+   "reps": "10–12",
+   "restTimer": 120,
+   "note": "Enge Fußstellung für mehr Quads."
+  },
+  {
+   "name": "Rumänisches Kreuzheben",
+   "muscle": "Oberschenkel hinten",
+   "sets": 4,
+   "reps": "8–10",
+   "restTimer": 120,
+   "note": "Rücken gerade, Dehnung in Hamstrings spüren."
+  }
+ ],
+ "alternatives": [
+  [
+   "Dumbbell Bench Press",
+   "Neutral-Grip Dumbbell Bench Press",
+   "Push-ups (Reebok Deck)",
+   "Dumbbell Squeeze Press",
+   "Single-Arm Dumbbell Press"
+  ],
+  [
+   "Single-Arm Dumbbell Row",
+   "Double-Arm Dumbbell Row"
+  ],
+  [
+   "Goblet Squat",
+   "Dumbbell Squats",
+   "Reverse Dumbbell Lunges",
+   "Stationary Dumbbell Split Squat",
+   "Dumbbell Lunges",
+   "Reverse Lunges",
+   "Bulgarian Split Squat"
+  ],
+  [
+   "Romanian Deadlift",
+   "Single-Leg RDL",
+   "Good Mornings (Dumbbell)"
+  ],
+  [
+   "Weighted Glute Bridge",
+   "Glute Bridge",
+   "Single-Leg Glute Bridge",
+   "Hip Thrust"
+  ],
+  [
+   "Standing Calf Raises",
+   "Single-Leg Calf Raises",
+   "Seated Calf Raises"
+  ],
+  [
+   "Dead Bug",
+   "Plank",
+   "Ab Wheel Rollouts",
+   "Hollow Body Hold"
+  ],
+  [
+   "Dumbbell Curls",
+   "Hammer Curls",
+   "Concentration Curls",
+   "Zottman Curls"
+  ],
+  [
+   "Close-Grip Dumbbell Floor Press",
+   "Dumbbell Kickbacks",
+   "Overhead Triceps Extension"
+  ],
+  [
+   "Reverse Flyes (Dumbbells)",
+   "Reverse Snow Angels"
+  ],
+  [
+   "Dumbbell Shoulder Press",
+   "Arnold Press",
+   "Pike Push-ups"
+  ],
+  [
+   "Lateral Raises"
+  ]
+ ],
+ "displayNames": {
+  "Dumbbell Bench Press": "Bankdrücken",
+  "Neutral-Grip Dumbbell Bench Press": "Bankdrücken · neutraler Griff",
+  "Single-Arm Dumbbell Press": "Einarmiges Bankdrücken",
+  "Dumbbell Squeeze Press": "Enges Bankdrücken",
+  "Single-Arm Dumbbell Row": "Kurzhantelrudern",
+  "Double-Arm Dumbbell Row": "Beidarmiges Kurzhantelrudern",
+  "Push-ups (Reebok Deck)": "Liegestütze an der Bank",
+  "Push-ups": "Liegestütze",
+  "Lateral Raises": "Seitheben",
+  "Hammer Curls": "Hammercurls",
+  "Dumbbell Curls": "Bizepscurls",
+  "Goblet Squat": "Goblet-Kniebeuge",
+  "Dumbbell Squats": "Kurzhantel-Kniebeugen",
+  "Romanian Deadlift": "Rumänisches Kreuzheben",
+  "Single-Leg RDL": "Einbeiniges Kreuzheben",
+  "Reverse Dumbbell Lunges": "Ausfallschritte rückwärts",
+  "Dumbbell Lunges": "Ausfallschritte",
+  "Stationary Dumbbell Split Squat": "Split Squats",
+  "Weighted Glute Bridge": "Hüftheben mit Kurzhantel",
+  "Glute Bridge": "Hüftheben",
+  "Single-Leg Glute Bridge": "Einbeiniges Hüftheben",
+  "Standing Calf Raises": "Wadenheben",
+  "Single-Leg Calf Raises": "Einbeiniges Wadenheben",
+  "Seated Calf Raises": "Wadenheben im Sitzen",
+  "Dead Bug": "Dead Bug",
+  "Plank": "Unterarmstütz",
+  "Ab Wheel Rollouts": "AbWheel-Rollouts",
+  "Reverse Flyes (Dumbbells)": "Reverse Flys",
+  "Close-Grip Dumbbell Floor Press": "Enges Bodendrücken",
+  "Dumbbell Kickbacks": "Trizeps-Kickbacks",
+  "Hollow Body Hold": "Hollow Hold",
+  "Pull-ups / Negative Pull-ups": "Klimmzüge / Negative",
+  "Overhead Triceps Extension": "Trizepsdrücken über Kopf",
+  "Dumbbell Shoulder Press": "Schulterdrücken",
+  "Hanging Leg Raises": "Hängendes Beinheben",
+  "Side Plank": "Seitstütz",
+  "Suitcase Carry": "Suitcase Carry"
+ },
+ "muscles": {
+  "Push-ups (Reebok Deck)": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front",
+    "abs"
+   ]
+  },
+  "Dumbbell Bench Press": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Dumbbell Flyes": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "shoulder_front"
+   ]
+  },
+  "Close-Grip Bench Press": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": [
+    "chest",
+    "shoulder_front"
+   ]
+  },
+  "Dumbbell Kickbacks": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": []
+  },
+  "Overhead Triceps Extension": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": []
+  },
+  "Pull-ups / Negative Pull-ups": {
+   "pri": [
+    "back_lat"
+   ],
+   "sec": [
+    "bicep",
+    "back_mid",
+    "shoulder_rear"
+   ]
+  },
+  "Single-Arm Dumbbell Row": {
+   "pri": [
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "bicep",
+    "shoulder_rear"
+   ]
+  },
+  "Double-Arm Dumbbell Row": {
+   "pri": [
+    "back_mid",
+    "back_lat"
+   ],
+   "sec": [
+    "bicep",
+    "shoulder_rear"
+   ]
+  },
+  "Face Pulls (Resistance Band)": {
+   "pri": [
+    "shoulder_rear",
+    "back_mid"
+   ],
+   "sec": [
+    "trap"
+   ]
+  },
+  "Reverse Flyes (Dumbbells)": {
+   "pri": [
+    "shoulder_rear"
+   ],
+   "sec": [
+    "trap",
+    "back_mid"
+   ]
+  },
+  "Dumbbell Curls": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Hammer Curls": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Dumbbell Shoulder Press": {
+   "pri": [
+    "shoulder_front",
+    "shoulder_mid"
+   ],
+   "sec": [
+    "tricep",
+    "trap"
+   ]
+  },
+  "Lateral Raises": {
+   "pri": [
+    "shoulder_mid"
+   ],
+   "sec": [
+    "trap"
+   ]
+  },
+  "Front Raises": {
+   "pri": [
+    "shoulder_front"
+   ],
+   "sec": [
+    "trap",
+    "chest"
+   ]
+  },
+  "Ab Wheel Rollouts": {
+   "pri": [
+    "abs"
+   ],
+   "sec": [
+    "oblique",
+    "back_lat",
+    "shoulder_front"
+   ]
+  },
+  "Plank": {
+   "pri": [
+    "abs"
+   ],
+   "sec": [
+    "oblique",
+    "shoulder_front",
+    "glute"
+   ]
+  },
+  "Oblique Crunch": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "abs"
+   ]
+  },
+  "Dumbbell Squats": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf",
+    "abs"
+   ]
+  },
+  "Dumbbell Lunges": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Romanian Deadlift": {
+   "pri": [
+    "hamstring",
+    "glute"
+   ],
+   "sec": [
+    "back_low",
+    "abs"
+   ]
+  },
+  "Glute Bridge": {
+   "pri": [
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "abs"
+   ]
+  },
+  "Standing Calf Raises": {
+   "pri": [
+    "calf"
+   ],
+   "sec": []
+  },
+  "Dead Bug": {
+   "pri": [
+    "abs"
+   ],
+   "sec": [
+    "oblique",
+    "hip_flexor"
+   ]
+  },
+  "WalkingPad Warm-up": {
+   "pri": [
+    "quad",
+    "glute",
+    "calf"
+   ],
+   "sec": [
+    "hamstring"
+   ]
+  },
+  "Rowing Intervals": {
+   "pri": [
+    "quad",
+    "glute",
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "hamstring",
+    "bicep",
+    "abs",
+    "back_low"
+   ]
+  },
+  "Rowing Steady-State": {
+   "pri": [
+    "quad",
+    "glute",
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "hamstring",
+    "bicep",
+    "abs",
+    "back_low"
+   ]
+  },
+  "Bulgarian Split Squat": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Concentration Curls": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Bench Dips": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": [
+    "chest",
+    "shoulder_front"
+   ]
+  },
+  "Dumbbell Crunch": {
+   "pri": [
+    "abs"
+   ],
+   "sec": []
+  },
+  "Dumbbell Russian Twist": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "abs"
+   ]
+  },
+  "Weighted Plank": {
+   "pri": [
+    "abs"
+   ],
+   "sec": [
+    "oblique",
+    "shoulder_front",
+    "glute"
+   ]
+  },
+  "Dumbbell Side Bend": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "back_low",
+    "abs"
+   ]
+  },
+  "Pallof Press (Isometric)": {
+   "pri": [
+    "oblique",
+    "abs"
+   ],
+   "sec": [
+    "shoulder_front"
+   ]
+  },
+  "Dumbbell Windmill": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "shoulder_mid",
+    "glute",
+    "hamstring"
+   ]
+  },
+  "Suitcase Carry": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "abs",
+    "trap",
+    "forearm"
+   ]
+  },
+  "L-Sit Hold": {
+   "pri": [
+    "abs",
+    "hip_flexor"
+   ],
+   "sec": [
+    "tricep",
+    "quad"
+   ]
+  },
+  "Renegade Row": {
+   "pri": [
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "bicep",
+    "abs",
+    "oblique",
+    "shoulder_rear"
+   ]
+  },
+  "Superman Hold": {
+   "pri": [
+    "back_low"
+   ],
+   "sec": [
+    "glute",
+    "hamstring"
+   ]
+  },
+  "Reverse Snow Angels": {
+   "pri": [
+    "back_mid",
+    "shoulder_rear"
+   ],
+   "sec": [
+    "back_low",
+    "trap"
+   ]
+  },
+  "Seal Row (Reebok Deck)": {
+   "pri": [
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "bicep",
+    "shoulder_rear"
+   ]
+  },
+  "Dumbbell Pullover": {
+   "pri": [
+    "back_lat",
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Arnold Press": {
+   "pri": [
+    "shoulder_front",
+    "shoulder_mid"
+   ],
+   "sec": [
+    "tricep",
+    "trap"
+   ]
+  },
+  "Zottman Curls": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Incline Dumbbell Press (Reebok Deck)": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Decline Push-ups (Reebok Deck)": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front",
+    "abs"
+   ]
+  },
+  "Dumbbell Squeeze Press": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Single-Arm Dumbbell Press": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front",
+    "abs",
+    "oblique"
+   ]
+  },
+  "Dumbbell Around the World": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "shoulder_front"
+   ]
+  },
+  "Farmer's Walk (Dumbbells)": {
+   "pri": [
+    "trap",
+    "forearm"
+   ],
+   "sec": [
+    "abs",
+    "oblique",
+    "back_mid"
+   ]
+  },
+  "Floor Dips": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": [
+    "chest",
+    "shoulder_front"
+   ]
+  },
+  "Hollow Body Hold": {
+   "pri": [
+    "abs"
+   ],
+   "sec": [
+    "oblique",
+    "hip_flexor"
+   ]
+  },
+  "Incline Curls (Reebok Deck)": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Pike Push-ups": {
+   "pri": [
+    "shoulder_front"
+   ],
+   "sec": [
+    "shoulder_mid",
+    "tricep",
+    "trap"
+   ]
+  },
+  "Single-Leg Glute Bridge": {
+   "pri": [
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "abs"
+   ]
+  },
+  "Single-Leg RDL": {
+   "pri": [
+    "hamstring",
+    "glute"
+   ],
+   "sec": [
+    "back_low",
+    "abs"
+   ]
+  },
+  "Straight-Arm Pullover": {
+   "pri": [
+    "back_lat",
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Sumo Squat (Dumbbell)": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "abs"
+   ]
+  },
+  "Upright Row (Dumbbell)": {
+   "pri": [
+    "shoulder_mid",
+    "trap"
+   ],
+   "sec": [
+    "bicep"
+   ]
+  },
+  "Goblet Squat": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "abs",
+    "back_low"
+   ]
+  },
+  "Mountain Climbers": {
+   "pri": [
+    "abs",
+    "hip_flexor"
+   ],
+   "sec": [
+    "quad",
+    "shoulder_front"
+   ]
+  },
+  "Side Plank": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "abs",
+    "glute",
+    "shoulder_mid"
+   ]
+  },
+  "Step-ups (Reebok Deck)": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Bicycle Crunches": {
+   "pri": [
+    "abs",
+    "oblique"
+   ],
+   "sec": [
+    "hip_flexor"
+   ]
+  },
+  "Bird Dog": {
+   "pri": [
+    "abs",
+    "back_low"
+   ],
+   "sec": [
+    "glute",
+    "oblique"
+   ]
+  },
+  "Russian Twist": {
+   "pri": [
+    "oblique"
+   ],
+   "sec": [
+    "abs"
+   ]
+  },
+  "Donkey Kicks": {
+   "pri": [
+    "glute"
+   ],
+   "sec": [
+    "hamstring"
+   ]
+  },
+  "Good Mornings (Dumbbell)": {
+   "pri": [
+    "hamstring",
+    "glute"
+   ],
+   "sec": [
+    "back_low",
+    "abs"
+   ]
+  },
+  "Hip Thrust": {
+   "pri": [
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "abs"
+   ]
+  },
+  "Reverse Lunges": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Seated Calf Raises": {
+   "pri": [
+    "calf"
+   ],
+   "sec": []
+  },
+  "Single-Leg Calf Raises": {
+   "pri": [
+    "calf"
+   ],
+   "sec": []
+  },
+  "Bankdrücken": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Kurzhantel Bankdrücken": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Schrägbank KH Drücken": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Pec Deck": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "shoulder_front"
+   ]
+  },
+  "Shoulder Press Maschine": {
+   "pri": [
+    "shoulder_front",
+    "shoulder_mid"
+   ],
+   "sec": [
+    "tricep",
+    "trap"
+   ]
+  },
+  "KH Schulterdrücken": {
+   "pri": [
+    "shoulder_front",
+    "shoulder_mid"
+   ],
+   "sec": [
+    "tricep",
+    "trap"
+   ]
+  },
+  "KH Seitheben": {
+   "pri": [
+    "shoulder_mid"
+   ],
+   "sec": [
+    "trap"
+   ]
+  },
+  "Trizeps Pushdown": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": []
+  },
+  "Trizeps Maschine": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": []
+  },
+  "Skull Crushers": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": []
+  },
+  "Dips / Assisted Dips": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": [
+    "chest",
+    "shoulder_front"
+   ]
+  },
+  "Latzug": {
+   "pri": [
+    "back_lat"
+   ],
+   "sec": [
+    "bicep",
+    "back_mid",
+    "shoulder_rear"
+   ]
+  },
+  "Klimmzüge": {
+   "pri": [
+    "back_lat"
+   ],
+   "sec": [
+    "bicep",
+    "back_mid",
+    "shoulder_rear"
+   ]
+  },
+  "Seated Row Maschine": {
+   "pri": [
+    "back_mid",
+    "back_lat"
+   ],
+   "sec": [
+    "bicep",
+    "shoulder_rear"
+   ]
+  },
+  "KH Rudern": {
+   "pri": [
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "bicep",
+    "shoulder_rear"
+   ]
+  },
+  "Face Pull": {
+   "pri": [
+    "shoulder_rear",
+    "back_mid"
+   ],
+   "sec": [
+    "trap"
+   ]
+  },
+  "Reverse Pec Deck": {
+   "pri": [
+    "shoulder_rear"
+   ],
+   "sec": [
+    "trap",
+    "back_mid"
+   ]
+  },
+  "EZ-Bar Curl": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "KH Curl": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Hammer Curl": {
+   "pri": [
+    "bicep"
+   ],
+   "sec": [
+    "forearm"
+   ]
+  },
+  "Kniebeuge": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf",
+    "abs"
+   ]
+  },
+  "Hip Thrust Maschine": {
+   "pri": [
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "abs"
+   ]
+  },
+  "Calf Raise Maschine": {
+   "pri": [
+    "calf"
+   ],
+   "sec": []
+  },
+  "Planke": {
+   "pri": [
+    "abs"
+   ],
+   "sec": [
+    "oblique",
+    "shoulder_front",
+    "glute"
+   ]
+  },
+  "Ruder Intervalle": {
+   "pri": [
+    "quad",
+    "glute",
+    "back_lat",
+    "back_mid"
+   ],
+   "sec": [
+    "hamstring",
+    "bicep",
+    "abs",
+    "back_low"
+   ]
+  },
+  "Rumänisches Kreuzheben": {
+   "pri": [
+    "hamstring",
+    "glute"
+   ],
+   "sec": [
+    "back_low",
+    "abs"
+   ]
+  },
+  "Leg Press": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring"
+   ]
+  },
+  "Hack Squat": {
+   "pri": [
+    "quad"
+   ],
+   "sec": [
+    "glute"
+   ]
+  },
+  "Leg Curl": {
+   "pri": [
+    "hamstring"
+   ],
+   "sec": [
+    "calf"
+   ]
+  },
+  "Leg Extension": {
+   "pri": [
+    "quad"
+   ],
+   "sec": []
+  },
+  "Crosstrainer": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Hanging Leg Raises": {
+   "pri": [
+    "abs",
+    "hip_flexor"
+   ],
+   "sec": [
+    "oblique",
+    "forearm"
+   ]
+  },
+  "Reverse Dumbbell Lunges": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Neutral-Grip Dumbbell Bench Press": {
+   "pri": [
+    "chest"
+   ],
+   "sec": [
+    "tricep",
+    "shoulder_front"
+   ]
+  },
+  "Stationary Dumbbell Split Squat": {
+   "pri": [
+    "quad",
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "calf"
+   ]
+  },
+  "Weighted Glute Bridge": {
+   "pri": [
+    "glute"
+   ],
+   "sec": [
+    "hamstring",
+    "abs"
+   ]
+  },
+  "Close-Grip Dumbbell Floor Press": {
+   "pri": [
+    "tricep"
+   ],
+   "sec": [
+    "chest",
+    "shoulder_front"
+   ]
+  }
+ },
+ "muscleLabels": {
+  "chest": "Brust",
+  "tricep": "Trizeps",
+  "shoulder_front": "Vordere Schulter",
+  "shoulder_mid": "Mittlere Schulter",
+  "shoulder_rear": "Hintere Schulter",
+  "bicep": "Bizeps",
+  "forearm": "Unterarm",
+  "back_lat": "Latissimus",
+  "back_mid": "Mittlerer Rücken",
+  "back_low": "Unterer Rücken",
+  "trap": "Trapezmuskel",
+  "abs": "Bauch",
+  "oblique": "Seitliche Bauchmuskeln",
+  "hip_flexor": "Hüftbeuger",
+  "quad": "Quadrizeps",
+  "hamstring": "Hintere Oberschenkel",
+  "glute": "Gesäß",
+  "calf": "Waden",
+  "cardio": "Ausdauer"
+ },
+ "info": {
+  "Dumbbell Pullover": {
+   "primary": [
+    "Rücken (Latissimus)"
+   ],
+   "secondary": [
+    "Brust",
+    "Trizeps"
+   ],
+   "tip": "Auf Reebok Deck quer liegend, Kurzhantel mit beiden Händen über den Kopf langsam absenken bis maximale Dehnung, dann zurückführen. Häufigster Fehler: Ellbogen zu stark beugen — sollten nur leicht gebeugt und konstant bleiben."
+  },
+  "Floor Dips": {
+   "primary": [
+    "Trizeps"
+   ],
+   "secondary": [
+    "Brust"
+   ],
+   "tip": "Hände hinter dem Körper auf dem Boden, Beine gestreckt vor dir, Ellbogen beugen bis Gesäß fast den Boden berührt. Häufigster Fehler: Schultern hochziehen statt durch die Arme zu drücken."
+  },
+  "Hollow Body Hold": {
+   "primary": [
+    "Core"
+   ],
+   "secondary": [
+    "Hüftbeuger"
+   ],
+   "tip": "Rückenlage, unterer Rücken fest am Boden, Arme und Beine gleichzeitig leicht anheben — wie eine Banane Form. Häufigster Fehler: unterer Rücken hebt vom Boden ab (Hohlkreuz), dann Beine höher halten."
+  },
+  "Incline Curls (Reebok Deck)": {
+   "primary": [
+    "Bizeps"
+   ],
+   "secondary": [
+    "Unterarm"
+   ],
+   "tip": "Reebok Deck auf ca. 45° stellen, zurücklehnen — Arme hängen frei nach unten. Maximale Dehnung am unteren Punkt der Bewegung. Häufigster Fehler: Schultern nach vorne bringen um zu schwingen."
+  },
+  "Incline Dumbbell Press (Reebok Deck)": {
+   "primary": [
+    "Brust (oberer Teil)"
+   ],
+   "secondary": [
+    "Trizeps",
+    "Vordere Schulter"
+   ],
+   "tip": "Reebok Deck auf mittlere Neigung (30–45°) stellen. Kurzhanteln schräg nach oben drücken, Ellbogen 45–75° vom Körper. Häufigster Fehler: zu steile Neigung verschiebt Belastung zur Schulter statt Brust."
+  },
+  "Pike Push-ups": {
+   "primary": [
+    "Schultern"
+   ],
+   "secondary": [
+    "Trizeps"
+   ],
+   "tip": "Hüfte hochgestellt wie ein umgekehrtes V, Kopf Richtung Boden absenken. Ähnliche Belastung wie Schulterdrücken, aber mit Körpergewicht. Häufigster Fehler: zu wenig Hüfte anheben, dadurch wird es zum normalen Liegestütz."
+  },
+  "Single-Leg Glute Bridge": {
+   "primary": [
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Core"
+   ],
+   "tip": "Wie normales Glute Bridge, aber ein Bein gestreckt in der Luft halten — deutlich intensiver als beidbeinig. Häufigster Fehler: Hüfte kippt zur Seite, beide Hüftknochen müssen gleich hoch bleiben."
+  },
+  "Single-Leg RDL": {
+   "primary": [
+    "Hintere Oberschenkel und Gesäss"
+   ],
+   "secondary": [
+    "Rumpf und Rückenstrecker als Stabilisatoren"
+   ],
+   "tip": "Einbeinig stehen, Standknie leicht beugen und die Hüfte zurückführen. Becken kontrolliert halten; das freie Bein bewegt sich nach hinten. Nur so tief gehen, wie Gleichgewicht und Rückenposition stabil bleiben."
+  },
+  "Straight-Arm Pullover": {
+   "primary": [
+    "Latissimus und Brust"
+   ],
+   "secondary": [
+    "Trizeps und Schulterstabilisation"
+   ],
+   "tip": "Auf einer stabilen Bank liegen, Kurzhantel mit beiden Händen führen. Ellbogen leicht gebeugt halten, Arme kontrolliert nach hinten und wieder zurück bewegen. Latissimus und Brust sind beteiligt; kein isoliertes Latissimus-Training. Bewegungsumfang an Schulterbeweglichkeit anpassen."
+  },
+  "Sumo Squat (Dumbbell)": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Adduktoren",
+    "Hinterschenkel"
+   ],
+   "tip": "Breiter Stand, Zehen zeigen nach außen (ca. 30–45°), Kurzhantel zwischen den Beinen hängen lassen. Häufigster Fehler: Knie kollabieren nach innen statt der Fußrichtung zu folgen."
+  },
+  "Upright Row (Dumbbell)": {
+   "primary": [
+    "Schultern"
+   ],
+   "secondary": [
+    "Trapez",
+    "Bizeps"
+   ],
+   "tip": "Kurzhanteln nahe am Körper nach oben ziehen bis Brusthöhe, Ellbogen bleiben höher als die Hände. Häufigster Fehler: zu schwer und zu hoch ziehen — das belastet das Schultergelenk unnötig, lieber leicht und kontrolliert."
+  },
+  "Zottman Curls": {
+   "primary": [
+    "Bizeps"
+   ],
+   "secondary": [
+    "Unterarm"
+   ],
+   "tip": "Aufwärts mit Handfläche nach oben (Supination) curlen, am oberen Punkt die Hand drehen, abwärts mit Handfläche nach unten (Pronation) absenken — trainiert Bizeps UND Unterarm in einer Bewegung. Häufigster Fehler: die Drehung am oberen Punkt vergessen."
+  },
+  "Arnold Press": {
+   "primary": [
+    "Vordere und mittlere Schulter"
+   ],
+   "secondary": [
+    "Trizeps, Trapezmuskel"
+   ],
+   "tip": "Handflächen zu Beginn zum Körper, beim Hochdrücken kontrolliert nach aussen drehen. Vordere und mittlere Schulter sowie Trizeps arbeiten; die Rotation belastet nicht alle drei Schulteranteile gleich. Nur im gut verträglichen Bewegungsumfang ausführen."
+  },
+  "Goblet Squat": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Core"
+   ],
+   "tip": "KH mit beiden Händen vor der Brust halten, Ellbogen zeigen nach unten. Aufrechter Oberkörper, Knie nach außen über die Zehen. Häufigster Fehler: Oberkörper fällt nach vorne, Knie kollabieren nach innen."
+  },
+  "Mountain Climbers": {
+   "primary": [
+    "Core"
+   ],
+   "secondary": [
+    "Schultern",
+    "Quadrizeps"
+   ],
+   "tip": "Liegestütz-Position, Knie abwechselnd kontrolliert zur Brust ziehen. Hüfte bleibt stabil und tief. Häufigster Fehler: Hüfte schaukelt hoch-runter statt gerade zu bleiben."
+  },
+  "Side Plank": {
+   "primary": [
+    "Core (schräge Bauchmuskeln)"
+   ],
+   "secondary": [
+    "Schultern"
+   ],
+   "tip": "Auf einer Seite stützen, Körper bildet eine gerade Linie von Kopf bis Fuß. Hüfte aktiv nach oben drücken. Häufigster Fehler: Hüfte sackt nach unten durch."
+  },
+  "Step-ups (Reebok Deck)": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Waden"
+   ],
+   "tip": "Ganzen Fuß auf die Reebok Deck setzen, durch die Ferse hochdrücken. Kontrolliert absenken. Häufigster Fehler: sich mit dem unteren Bein abstoßen statt mit dem oberen zu arbeiten."
+  },
+  "Push-ups (Reebok Deck)": {
+   "primary": [
+    "Brust (Pectoralis)"
+   ],
+   "secondary": [
+    "Trizeps",
+    "Vordere Schulter",
+    "Core"
+   ],
+   "tip": "Körper von Kopf bis Ferse gerade wie ein Brett. Ellbogen 45° vom Körper. Häufigste Fehler: Hüfte hängt durch (Hohlkreuz), Hüfte zu hoch, Ellbogen zu weit außen."
+  },
+  "Dumbbell Bench Press": {
+   "primary": [
+    "Brust (Pectoralis)"
+   ],
+   "secondary": [
+    "Trizeps",
+    "Vordere Schulter"
+   ],
+   "tip": "Ellbogen 45–75° vom Körper (nicht 90°!), KH über Brustlinie absenken, unten kurz Dehnung spüren. Häufigste Fehler: Ellbogen zu weit ausgestellt (Schulter), zu schnelles Absenken, Rücken abheben."
+  },
+  "Dumbbell Flyes": {
+   "primary": [
+    "Brust (Pectoralis)"
+   ],
+   "secondary": [
+    "Vordere Schulter"
+   ],
+   "tip": "Leichte Beugung im Ellbogen die konstant bleibt, Bewegung aus der Schulter (nicht Ellbogen beugen!). Oben Brust zusammenkneifen und 1s halten. Häufigster Fehler: zu schwer → zur Presse wird."
+  },
+  "Close-Grip Bench Press": {
+   "primary": [
+    "Trizeps"
+   ],
+   "secondary": [
+    "Brust",
+    "Vordere Schulter"
+   ],
+   "tip": "Ellbogen nah am Körper, kontrollierte Bewegung"
+  },
+  "Dumbbell Kickbacks": {
+   "primary": [
+    "Trizeps"
+   ],
+   "secondary": [],
+   "tip": "Oberarm parallel zum Boden, nur Unterarm bewegt sich"
+  },
+  "Overhead Triceps Extension": {
+   "primary": [
+    "Trizeps (langer Kopf)"
+   ],
+   "secondary": [],
+   "tip": "Ellbogen zeigen nach oben, langsam senken"
+  },
+  "Single-Arm Dumbbell Row": {
+   "primary": [
+    "Rücken (Latissimus)"
+   ],
+   "secondary": [
+    "Bizeps",
+    "Hintere Schulter"
+   ],
+   "tip": "Ellbogen zur Decke ziehen, nicht rotieren"
+  },
+  "Double-Arm Dumbbell Row": {
+   "primary": [
+    "Rücken (Rhomboids)"
+   ],
+   "secondary": [
+    "Bizeps",
+    "Hintere Schulter",
+    "Trapez"
+   ],
+   "tip": "Brustbein auf Knie stützen für Stabilität"
+  },
+  "Face Pulls (Resistance Band)": {
+   "primary": [
+    "Hintere Schulter"
+   ],
+   "secondary": [
+    "Trapez"
+   ],
+   "tip": "Auf Schulterhöhe ziehen, Hände neben Ohren"
+  },
+  "Reverse Flyes (Dumbbells)": {
+   "primary": [
+    "Hintere Schulter",
+    "Rotatorenmanschette"
+   ],
+   "secondary": [
+    "Trapez"
+   ],
+   "tip": "Oberkörper 45° vorgebeugt, Arme seitlich bis Schulterhöhe — langsam und kontrolliert. Auf Reebok Deck leicht schräg für bessere Isolation"
+  },
+  "Dumbbell Curls": {
+   "primary": [
+    "Bizeps"
+   ],
+   "secondary": [
+    "Unterarm"
+   ],
+   "tip": "Ellbogen fixiert, volle Streckung am Ende"
+  },
+  "Hammer Curls": {
+   "primary": [
+    "Armbeuger: Bizeps und Brachialis"
+   ],
+   "secondary": [
+    "Brachioradialis und Griffmuskulatur"
+   ],
+   "tip": "Im Neutralgriff curlen, Oberarme ruhig halten und ohne Schwung arbeiten. Brachialis und Brachioradialis sind neben dem Bizeps wesentlich beteiligt; die vereinfachte Körpergrafik kann diese nicht einzeln abbilden."
+  },
+  "Dumbbell Shoulder Press": {
+   "primary": [
+    "Vordere und mittlere Schulter"
+   ],
+   "secondary": [
+    "Trizeps, Trapezmuskel"
+   ],
+   "tip": "Kurzhanteln kontrolliert nach oben drücken, ohne den unteren Rücken zu überstrecken. Kopf neutral halten und einen gut verträglichen Griff und Bewegungsumfang wählen. Vordere und mittlere Schulter sowie Trizeps sind wesentlich beteiligt."
+  },
+  "Lateral Raises": {
+   "primary": [
+    "Mittlere Schulter"
+   ],
+   "secondary": [
+    "Trapezmuskel"
+   ],
+   "tip": "Arme leicht gebeugt kontrolliert seitlich anheben. Hände neutral oder Daumen leicht nach oben, ohne erzwungenes Eindrehen. Schulterblätter dürfen sich natürlich mitbewegen. Leichtes Gewicht wählen und Schwung vermeiden."
+  },
+  "Front Raises": {
+   "primary": [
+    "Schulter (vorderer Deltoid)"
+   ],
+   "secondary": [
+    "Trapez"
+   ],
+   "tip": "Nicht schwingen, kontrollierte Bewegung"
+  },
+  "Ab Wheel Rollouts": {
+   "primary": [
+    "Core (gerade Bauchmuskulatur)"
+   ],
+   "secondary": [
+    "Latissimus",
+    "Schultern"
+   ],
+   "tip": "Knie auf dem Boden zu Beginn. Bauch aktiv nach innen ziehen, langsam ausrollen bis Körper fast waagrecht, zurückziehen. Häufigster Fehler: Hohlkreuz — wenn das passiert, Bewegungsumfang reduzieren."
+  },
+  "Plank": {
+   "primary": [
+    "Core (Transversus abdominis)"
+   ],
+   "secondary": [
+    "Schultern",
+    "Gesäß"
+   ],
+   "tip": "Hüfte weder heben noch senken — sie soll waagrecht sein. Gesäß leicht anspannen, Bauchkneifen. Häufigste Fehler: Hüfte hängt durch (→ Lendenwirbel), Hüfte zu hoch (→ keine Belastung), Atem anhalten."
+  },
+  "Bicycle Crunches": {
+   "primary": [
+    "Core (schräge Bauchmuskeln)"
+   ],
+   "secondary": [
+    "Core"
+   ],
+   "tip": "Elbow zur gegenüberliegenden Schulter, NICHT zum Knie — Schulterblatt verlässt den Boden, Hals bleibt entspannt. Häufigster Fehler: am Nacken ziehen und zu schnell machen."
+  },
+  "Bird Dog": {
+   "primary": [
+    "Core"
+   ],
+   "secondary": [
+    "Gesäß",
+    "Rücken"
+   ],
+   "tip": "Vierfüßler, gegenüber. Arm/Bein gleichzeitig strecken — Hüfte darf nicht kippen. Häufigster Fehler: Hohlkreuz bilden oder Körper verdrehen. Langsam und kontrolliert."
+  },
+  "Donkey Kicks": {
+   "primary": [
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel"
+   ],
+   "tip": "Vierfüßler, Bein 90° gebeugt nach hinten-oben heben — Hüfte absolut stabil halten. Häufigster Fehler: Hüfte mitdrehen um höher zu kommen."
+  },
+  "Good Mornings (Dumbbell)": {
+   "primary": [
+    "Hinterschenkel"
+   ],
+   "secondary": [
+    "Rücken (Erector spinae)",
+    "Gesäß"
+   ],
+   "tip": "KH hinter dem Kopf, Knie leicht gebeugt, Oberkörper bis 45° vorneigen — Rücken IMMER gerade. Häufigster Fehler: Rundrücken. Lieber weniger Tiefe als krummer Rücken."
+  },
+  "Hip Thrust": {
+   "primary": [
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Core"
+   ],
+   "tip": "Schultern auf Reebok Deck, KH auf Hüftknochen, Hüfte bis zur Waagrechten heben — oben Gesäß aktiv anspannen und 2s halten. Häufigster Fehler: zu kurze Bewegung oder Lendenwirbel überstrecken."
+  },
+  "Reverse Lunges": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel"
+   ],
+   "tip": "Schritt nach HINTEN statt vorne — deutlich knieschonender. Knie des vorderen Beins bleibt über dem Fuss. Häufigster Fehler: zu kleiner Schritt, Oberkörper fällt nach vorne."
+  },
+  "Russian Twist": {
+   "primary": [
+    "Core (schräge Bauchmuskeln)"
+   ],
+   "secondary": [],
+   "tip": "Oberkörper 45° zurück, Beine leicht angewinkelt oder erhöht, KH mit beiden Händen, kontrollierte Rotation. Häufigster Fehler: zu schnell schwingen statt Muskeln zu nutzen."
+  },
+  "Seated Calf Raises": {
+   "primary": [
+    "Waden (Soleus)"
+   ],
+   "secondary": [],
+   "tip": "Sitzend, KH auf den Knien, Fersen vollständig absenken und vollständig heben. Trainiert den Soleus (unter dem Gastrocnemius) stärker als stehend. Volle Range of Motion entscheidend."
+  },
+  "Single-Leg Calf Raises": {
+   "primary": [
+    "Waden"
+   ],
+   "secondary": [],
+   "tip": "Auf einem Bein, freies Bein leicht angebeugt — volle Streckung oben, volle Dehnung unten. Häufigster Fehler: Bewegungsumfang reduzieren. Wenn nötig an Wand abstützen."
+  },
+  "Farmer's Walk (Dumbbells)": {
+   "primary": [
+    "Griffmuskulatur und Trapezmuskel"
+   ],
+   "secondary": [
+    "Rumpf und Rücken als Stabilisatoren"
+   ],
+   "tip": "Kurzhanteln seitlich halten und aufrecht mit kontrollierten Schritten gehen. Rumpf stabil halten, Schultern nicht bewusst hochziehen. Griff, oberer Rücken und Rumpf arbeiten vorwiegend haltend."
+  },
+  "Dumbbell Crunch": {
+   "primary": [
+    "Core (gerade Bauchmuskulatur)"
+   ],
+   "secondary": [],
+   "tip": "Kurzhantel an die Brust halten, nur Schulterblätter abheben — keine Sit-up Bewegung. Häufigster Fehler: Nacken ziehen, zu weit hochkommen."
+  },
+  "Dumbbell Russian Twist": {
+   "primary": [
+    "Core (schräge Bauchmuskeln)"
+   ],
+   "secondary": [],
+   "tip": "KH mit beiden Händen, Beine angewinkelt oder erhöht. Kontrollierte Rotation, keine Schwungbewegung."
+  },
+  "Weighted Plank": {
+   "primary": [
+    "Gerade und seitliche Bauchmuskulatur"
+   ],
+   "secondary": [
+    "Schulter- und Gesässstabilisation"
+   ],
+   "tip": "Nur mit sicher platzierter Zusatzlast und kontrollierter Körperposition ausführen. Keine ungesicherte Kurzhantel auf den Rücken legen. Zunächst Plank ohne Zusatzlast beherrschen; Bauch aktiv halten und ruhig atmen."
+  },
+  "Dumbbell Side Bend": {
+   "primary": [
+    "Core (seitliche Rumpfmuskulatur)"
+   ],
+   "secondary": [
+    "Obliques"
+   ],
+   "tip": "KH in einer Hand, seitlich absenken und aufrichten — nur Lateralflexion, kein Vorneigen. Gleichmäßig beidseitig."
+  },
+  "Pallof Press (Isometric)": {
+   "primary": [
+    "Seitliche und gerade Bauchmuskulatur"
+   ],
+   "secondary": [
+    "Schulterstabilisation"
+   ],
+   "tip": "Pallof Press benötigt seitlichen Zug durch ein Widerstandsband oder einen Kabelzug. Vor der Brust halten und kontrolliert nach vorn drücken, ohne den Rumpf zu drehen. Eine frei gehaltene Kurzhantel ersetzt diesen seitlichen Widerstand nicht."
+  },
+  "Dumbbell Windmill": {
+   "primary": [
+    "Core (schräge Bauchmuskeln)"
+   ],
+   "secondary": [
+    "Schultern",
+    "Gesäß"
+   ],
+   "tip": "KH hoch halten, andere Hand an Bein entlanggleiten — Blick zur KH oben. Eher fortgeschritten, erst ohne Gewicht üben."
+  },
+  "Suitcase Carry": {
+   "primary": [
+    "Core (Anti-Lateralflexion)"
+   ],
+   "secondary": [
+    "Trapez",
+    "Unterarm"
+   ],
+   "tip": "Wie Farmer's Walk aber nur eine KH — Rumpf verhindert Seitneigung. Einer der funktionellsten Core-Moves."
+  },
+  "L-Sit Hold": {
+   "primary": [
+    "Bauch und Hüftbeuger"
+   ],
+   "secondary": [
+    "Trizeps und Quadrizeps"
+   ],
+   "tip": "Auf stabilen, geeigneten Auflagen oder am Boden abstützen. Beine nach vorn halten, zunächst mit angewinkelten Knien. Bauch und Hüftbeuger halten die Beinposition; nicht auf kippeligen Stühlen trainieren."
+  },
+  "Pull-ups / Negative Pull-ups": {
+   "primary": [
+    "Rücken (Latissimus)"
+   ],
+   "secondary": [
+    "Bizeps",
+    "Hintere Schulter"
+   ],
+   "tip": "Schulterblätter erst zusammenziehen/absenken (Scapular Depression) DANN ziehen. Negativen langsam 3–5s. Häufigster Fehler: Schultern hochziehen, Schwung benutzen."
+  },
+  "Dumbbell Squats": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Waden"
+   ],
+   "tip": "Knie über Zehen, Rücken aufrecht"
+  },
+  "Romanian Deadlift": {
+   "primary": [
+    "Hintere Oberschenkel und Gesäss"
+   ],
+   "secondary": [
+    "Rückenstrecker und Rumpf als Stabilisatoren"
+   ],
+   "tip": "Knie leicht gebeugt lassen und die Hüfte nach hinten führen. Kurzhanteln nah am Körper halten; Rücken und Kopf bleiben neutral. Hintere Oberschenkel und Gesäss bewegen die Hüfte, der Rücken stabilisiert. Tiefe nur so weit, wie die Position kontrolliert bleibt."
+  },
+  "Bulgarian Split Squat": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Waden"
+   ],
+   "tip": "Hinterer Fuß auf Bank, Knie des vorderen Beins über Zehen, tief absenken"
+  },
+  "Oblique Crunch": {
+   "primary": [
+    "Core (schräge Bauchmuskeln)"
+   ],
+   "secondary": [],
+   "tip": "Schulterblatt heben — nicht Nacken"
+  },
+  "Dumbbell Lunges": {
+   "primary": [
+    "Quadrizeps",
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Waden"
+   ],
+   "tip": "Hinteres Knie fast auf Boden, Oberkörper aufrecht"
+  },
+  "Glute Bridge": {
+   "primary": [
+    "Gesäß"
+   ],
+   "secondary": [
+    "Hinterschenkel",
+    "Core"
+   ],
+   "tip": "Oben 2 Sek halten, Gesäß aktiv anspannen"
+  },
+  "Standing Calf Raises": {
+   "primary": [
+    "Waden"
+   ],
+   "secondary": [],
+   "tip": "Volle Streckung und volles Absenken"
+  },
+  "Dead Bug": {
+   "primary": [
+    "Core"
+   ],
+   "secondary": [
+    "Hüftbeuger"
+   ],
+   "tip": "Lendenlordose am Boden halten — kein Hohlkreuz"
+  },
+  "WalkingPad Warm-up": {
+   "primary": [
+    "Ausdauer"
+   ],
+   "secondary": [],
+   "tip": "Lockeres Tempo, Puls auf 100–120 bringen"
+  },
+  "Rowing Intervals": {
+   "primary": [
+    "Beine, Gesäss und Rücken"
+   ],
+   "secondary": [
+    "Arme und Rumpf"
+   ],
+   "tip": "Beim Antrieb zuerst mit den Beinen drücken, dann die Hüfte öffnen, zuletzt die Arme ziehen. Zurück in umgekehrter Reihenfolge. Muskelgruppen wie beim gleichmässigen Rudern; Intensität und Dauer ändern den Belastungsumfang."
+  },
+  "Rowing Steady-State": {
+   "primary": [
+    "Beine, Gesäss und Rücken"
+   ],
+   "secondary": [
+    "Arme und Rumpf"
+   ],
+   "tip": "Gleichmässiges, gut kontrollierbares Tempo. Erst Beine drücken, dann Hüfte öffnen, zuletzt Arme ziehen; zurück in umgekehrter Reihenfolge. Gleiche grundlegenden Muskelgruppen wie beim Intervallrudern."
+  },
+  "Concentration Curls": {
+   "primary": [
+    "Bizeps"
+   ],
+   "secondary": [
+    "Unterarm"
+   ],
+   "tip": "Ellbogen am Innenschenkel abstützen, langsam und kontrolliert"
+  },
+  "Bench Dips": {
+   "primary": [
+    "Trizeps"
+   ],
+   "secondary": [
+    "Brust",
+    "Vordere Schulter"
+   ],
+   "tip": "Hände schulterbreit, Ellbogen nah am Körper, volle Streckung"
+  },
+  "Renegade Row": {
+   "primary": [
+    "Rücken (Latissimus)",
+    "Core"
+   ],
+   "secondary": [
+    "Bizeps",
+    "Schultern"
+   ],
+   "tip": "Liegestütz-Position, KH auf Boden, abwechselnd eine KH zur Hüfte ziehen — Körper absolut stabil halten. Häufigster Fehler: Hüfte dreht mit oder hebt sich. Breite Beinposition hilft."
+  },
+  "Superman Hold": {
+   "primary": [
+    "Rücken (Erector spinae)"
+   ],
+   "secondary": [
+    "Gesäß",
+    "Hamstrings"
+   ],
+   "tip": "Bauchlage, Arme vor dem Kopf — Arme, Brust und Beine gleichzeitig heben, oben 2s halten. Häufigster Fehler: nur Beine oder nur Arme heben. Perfekt als Ergänzung zur Sitzhaltung."
+  },
+  "Reverse Snow Angels": {
+   "primary": [
+    "Rücken (Rhomboids, Trapez)",
+    "Hintere Schulter"
+   ],
+   "secondary": [
+    "Rücken (Erector spinae)"
+   ],
+   "tip": "Bauchlage, Arme gestreckt seitlich — in Schneeengel-Bewegung führen. Langsam und bewusst. Sehr gut für Haltungskorrektur (Büroschulter). Häufigster Fehler: Ellbogen beugen."
+  },
+  "Seal Row (Reebok Deck)": {
+   "primary": [
+    "Rücken (Latissimus, Rhomboids)"
+   ],
+   "secondary": [
+    "Bizeps",
+    "Hintere Schulter"
+   ],
+   "tip": "Auf hohem Reebok Deck bäuchlings liegen, Brust aufgelegt, KH beidseitig hochziehen — kein Schwung möglich. Häufigster Fehler: Kopf abheben, zu schwer wählen."
+  },
+  "Decline Push-ups (Reebok Deck)": {
+   "primary": [
+    "Brust (tendenziell oberer Anteil)"
+   ],
+   "secondary": [
+    "Trizeps, vordere Schulter, Core"
+   ],
+   "tip": "Füsse auf eine stabile Bank, Hände am Boden. Körper gerade halten und kontrolliert absenken. Erhöhte Füsse können den Schwerpunkt zur oberen Brust und vorderen Schulter verschieben; Höhe und Ausführung beeinflussen dies."
+  },
+  "Dumbbell Squeeze Press": {
+   "primary": [
+    "Brust"
+   ],
+   "secondary": [
+    "Trizeps, vordere Schulter"
+   ],
+   "tip": "Kurzhanteln beim Drücken kontrolliert zusammenhalten. Brust, Trizeps und vordere Schulter arbeiten. Ein isoliertes Training einer inneren Brustregion ist damit nicht möglich."
+  },
+  "Single-Arm Dumbbell Press": {
+   "primary": [
+    "Brust"
+   ],
+   "secondary": [
+    "Trizeps",
+    "Core (Anti-Rotation)"
+   ],
+   "tip": "Eine KH pressen, andere Hand gesichert oder am Körper — Körper aktiv stabilisieren, nicht rotieren. Deckt muskuläre Asymmetrien zwischen links/rechts auf. Häufigster Fehler: Hüfte dreht mit zur arbeitenden Seite."
+  },
+  "Dumbbell Around the World": {
+   "primary": [
+    "Brust (Pectoralis)"
+   ],
+   "secondary": [
+    "Vordere Schulter",
+    "Serratus anterior"
+   ],
+   "tip": "Flach liegen, KH von Hüfte in großem Bogen über Boden bis über den Kopf führen — immer leicht gebeugte Ellbogen. Langsam und mit Kontrolle, keine schweren Gewichte. Häufigster Fehler: Ellbogen stark beugen oder Rücken abheben."
+  },
+  "Reverse Dumbbell Lunges": {
+   "tip": "Rückwärts aussteigen. Beide Seiten ergeben einen Satz; Pause danach."
+  },
+  "Hanging Leg Raises": {
+   "tip": "An der Klimmzugstange, Kopf neutral. Start mit Knie anziehen, später gestreckte Beine. Alternative: Reverse Crunch am Boden."
+  },
+  "Neutral-Grip Dumbbell Bench Press": {
+   "tip": "Flache Bank, Handflächen zueinander. Variante: Schrägbankdrücken auf dem Reebok Deck."
+  },
+  "Stationary Dumbbell Split Squat": {
+   "tip": "Beide Füsse am Boden, kein Bulgarian Split Squat. Beide Seiten ergeben einen Satz; Pause danach."
+  },
+  "Weighted Glute Bridge": {
+   "tip": "Am Boden; eine gepolsterte Hantel auf der Hüfte. Gewicht dieser einen Hantel erfassen."
+  },
+  "Close-Grip Dumbbell Floor Press": {
+   "tip": "Am Boden, neutraler Griff, Oberarme nicht stark abspreizen."
+  }
+ },
+ "videos": {
+  "Floor Dips": "2z8JmcrW-As",
+  "Hollow Body Hold": "4i9PR-9Bd8c",
+  "Incline Curls (Reebok Deck)": "soxrZlIl35U",
+  "Incline Dumbbell Press (Reebok Deck)": "8fXfwG4ftaQ",
+  "Pike Push-ups": "K2bZ7CtIcv0",
+  "Single-Leg Glute Bridge": "2pLT-olgUJs",
+  "Single-Leg RDL": "31B2XPVgRR8",
+  "Straight-Arm Pullover": "ouFkyHbk2yI",
+  "Sumo Squat (Dumbbell)": "qpHseyhe1KQ",
+  "Upright Row (Dumbbell)": "AwTAlSpDOHk",
+  "Goblet Squat": "MeIiIdhvXT4",
+  "Mountain Climbers": "nmwgirgXLYM",
+  "Side Plank": "K2VljzCC16g",
+  "Step-ups (Reebok Deck)": "dQqApCGd5Ss",
+  "Push-ups (Reebok Deck)": "4Bc1tPaYkOo",
+  "Dumbbell Bench Press": "mTaiQemkEpU",
+  "Dumbbell Flyes": "rk8YayRoTRQ",
+  "Dumbbell Pullover": "raU5C9bWo9U",
+  "Close-Grip Bench Press": "EvjftwN-nSY",
+  "Dumbbell Kickbacks": "WhBxKbe1-NU",
+  "Overhead Triceps Extension": "b_r_LW4HEcM",
+  "Bench Dips": "4ua3MzaU0QU",
+  "Pull-ups / Negative Pull-ups": "eDP_OOhMTZ4",
+  "Single-Arm Dumbbell Row": "yHqqGd0tXcw",
+  "Double-Arm Dumbbell Row": "f8r7gA3nyb8",
+  "Face Pulls (Resistance Band)": "IeOqdw9WI90",
+  "Reverse Flyes (Dumbbells)": "LsT-bR_zxLo",
+  "Dumbbell Shoulder Press": "k6tzKisR3NY",
+  "Lateral Raises": "dybxZJaWxCY",
+  "Front Raises": "h9xfpTrAvkE",
+  "Dumbbell Curls": "oLyP6sORFOc",
+  "Hammer Curls": "bddmdB102n0",
+  "Concentration Curls": "EjUnEEfTSEY",
+  "Zottman Curls": "5Go_uOTnFl0",
+  "Ab Wheel Rollouts": "XWJmFD_AdbM",
+  "Plank": "xe2MXatLTUw",
+  "Oblique Crunch": "Hh9DTupf1vc",
+  "Dead Bug": "DqLL45uk2Tk",
+  "Bicycle Crunches": "NWzlS1Lp1e8",
+  "Bird Dog": "YO9bbyrgJkI",
+  "Russian Twist": "aRUMRbl7KS4",
+  "Dumbbell Crunch": "Yg6GsyZoqK0",
+  "Dumbbell Russian Twist": "aRUMRbl7KS4",
+  "Weighted Plank": "xe2MXatLTUw",
+  "Dumbbell Side Bend": "44DazvtgpGE",
+  "Pallof Press (Isometric)": "VAyk2hvwPd0",
+  "Dumbbell Windmill": "BUCD9aHk9nU",
+  "Suitcase Carry": "v8O0kNuvp_k",
+  "L-Sit Hold": "a4qGW79QtrE",
+  "Dumbbell Squats": "OTyb4YUDYYY",
+  "Dumbbell Lunges": "mJilHWIBWO8",
+  "Bulgarian Split Squat": "or1frhkjBDc",
+  "Romanian Deadlift": "Wou9zVQrAfs",
+  "Glute Bridge": "X_IGw8U_e38",
+  "Standing Calf Raises": "a-x_NR-ibos",
+  "Donkey Kicks": "JsDRMr1T7Is",
+  "Good Mornings (Dumbbell)": "QHsZAXdalGQ",
+  "Hip Thrust": "CvuVYMFd11g",
+  "Reverse Lunges": "J9MpoAQCjos",
+  "Seated Calf Raises": "ar8nav0jGoE",
+  "Single-Leg Calf Raises": "E1mG5L9rpFc",
+  "Farmer's Walk (Dumbbells)": "1uOs1hP3u4A",
+  "Renegade Row": "qmZJhocQVlM",
+  "Superman Hold": "eKB5rv5c7FQ",
+  "Reverse Snow Angels": "R7jH-CNUb_c",
+  "Seal Row (Reebok Deck)": "udXpPqWESq0",
+  "Arnold Press": "6K_N9AGhItQ",
+  "Decline Push-ups (Reebok Deck)": "SOu-3_YyX2c",
+  "Dumbbell Squeeze Press": "G2j_lJf6ljk",
+  "Single-Arm Dumbbell Press": "S1Kf4Xi8pxo",
+  "Dumbbell Around the World": "kaZR4a52bog",
+  "Reverse Dumbbell Lunges": "AXxjaK_KtJY",
+  "Stationary Dumbbell Split Squat": "EByFmf2LfY8",
+  "Neutral-Grip Dumbbell Bench Press": "elKOyKyJ3GM",
+  "Close-Grip Dumbbell Floor Press": "gDO6U_C1ktE",
+  "Weighted Glute Bridge": "cruqsnAyU6A"
+ },
+ "videoNotes": {
+  "Reverse Dumbbell Lunges": {
+   "publisher": "Live Lean TV",
+   "note": "Rückwärts aussteigen, eine Kurzhantel pro Hand. Beide Seiten ergeben einen Satz."
+  },
+  "Stationary Dumbbell Split Squat": {
+   "publisher": "Muscle & Strength",
+   "note": "Statischer Ausfallschritt: Beide Füsse bleiben am Boden, der hintere Fuss wird nicht auf die Bank gelegt."
+  },
+  "Neutral-Grip Dumbbell Bench Press": {
+   "publisher": "Strong Athlete / Coach G",
+   "note": "Flache Bank, Handflächen während der Bewegung zueinander. Gewicht pro Hantel erfassen."
+  },
+  "Close-Grip Dumbbell Floor Press": {
+   "publisher": "Leap Fitness",
+   "note": "Am Boden mit Kurzhanteln und engem neutralem Griff. Oberarme kontrolliert absetzen; Gewicht pro Hantel erfassen."
+  },
+  "Weighted Glute Bridge": {
+   "publisher": "PureGym",
+   "note": "Schultern am Boden, eine gepolsterte Kurzhantel auf der Hüfte. Kein Hip Thrust mit aufgestütztem Rücken auf der Bank."
+  }
+ },
+ "warmup": [
+  "5 Min WalkingPad (leicht)",
+  "Schulterkreisen 10x je Seite",
+  "Halswirbelmobilität langsam",
+  "Armkreisen 10x je Seite",
+  "Hüftkreisen 10x je Seite"
+ ],
+ "cooldown": [
+  "Brust dehnen 30s je Seite",
+  "Schulter Stretch 30s",
+  "Nackenmobilität (langsam, kein Druck)",
+  "Hüftbeuger Stretch 45s je Seite",
+  "Tiefer Ausfallschritt 30s je Seite"
+ ]
+}
