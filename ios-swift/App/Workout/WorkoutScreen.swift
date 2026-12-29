@@ -1,0 +1,160 @@
+import AlexFitCore
+import SwiftUI
+
+/// Das laufende Training im Vollbild. Der aktuelle Satz steht im Mittelpunkt, die Haupttaste unten beim Daumen.
+struct WorkoutScreen: View {
+    @Bindable var model: WorkoutModel
+    @State private var sheet: WorkoutSheet?
+    /// Speichern oder Verwerfen folgt erst, wenn das Blatt geschlossen ist. So sieht man auch Fehlermeldungen.
+    @State private var ending: WorkoutEnding?
+
+    var body: some View {
+        NavigationStack {
+            if let summary = model.summary {
+                WorkoutSummaryView(summary: summary) { model.isPresented = false }
+            } else if let workout = model.workout {
+                training(workout)
+            }
+        }
+        .sensoryFeedback(.success, trigger: model.finishedSets)
+        .sensoryFeedback(.success, trigger: model.finishedHolds)
+        .task(id: model.hold) { await model.waitForHoldEnd() }
+        .alert("Hinweis", isPresented: Binding(get: { model.message != nil }, set: { if !$0 { model.message = nil } })) {
+            Button("OK") {}
+        } message: {
+            Text(model.message ?? "")
+        }
+    }
+
+    private func training(_ workout: ActiveWorkout) -> some View {
+        let count = workout.draft.completion
+        return ScrollView {
+            VStack(spacing: 16) {
+                ProgressView(value: Double(count.done), total: Double(max(1, count.total)))
+                    .accessibilityLabel("Fortschritt")
+                    .accessibilityValue("\(count.done) von \(count.total) Sätzen erledigt")
+                if let position = model.position {
+                    CurrentSetView(model: model, workout: workout, position: position, sheet: $sheet)
+                } else {
+                    ContentUnavailableView("Alle Sätze erledigt", systemImage: "checkmark.circle.fill",
+                                           description: Text("Deine erfassten Sätze findest du im Ablauf."))
+                        .padding(.top, 60)
+                }
+            }
+            .padding(.horizontal)
+            .padding(.bottom)
+        }
+        .background(Color(.systemGroupedBackground))
+        .safeAreaBar(edge: .bottom) { bottomBar(workout) }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Verkleinern", systemImage: "chevron.down") { model.isPresented = false }
+            }
+            ToolbarItem(placement: .principal) {
+                VStack(spacing: 0) {
+                    Text(workout.draft.name).font(.headline)
+                    WorkoutClock(workout: workout).font(.subheadline).foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button("Ablauf", systemImage: "list.bullet") { sheet = .flow }
+                Menu("Mehr", systemImage: "ellipsis") {
+                    Button(workout.runningSince == nil ? "Uhr fortsetzen" : "Uhr anhalten",
+                           systemImage: workout.runningSince == nil ? "play" : "pause", action: model.toggleClock)
+                    Button("Training beenden", systemImage: "stop.fill") { sheet = .finish }
+                }
+            }
+        }
+        .sheet(item: $sheet, onDismiss: {
+            switch ending {
+            case .save: model.finish()
+            case .discard: model.discard()
+            case nil: break
+            }
+            ending = nil
+        }) { sheet in
+            Group {
+                switch sheet {
+                case .flow: WorkoutFlowSheet(model: model)
+                case .swap(let index): SwapSheet(model: model, index: index)
+                case .muscles(let name): MuscleSheet(name: name)
+                case .finish: FinishSheet(model: model, ending: $ending)
+                }
+            }
+            // Deckend, damit die farbige Haupttaste nicht durchscheint.
+            .presentationBackground(Color(.systemGroupedBackground))
+        }
+    }
+
+    @ViewBuilder private func bottomBar(_ workout: ActiveWorkout) -> some View {
+        Group {
+            if let rest = model.rest {
+                CountdownPanel(title: "Pause", range: rest) {
+                    Button(action: model.extendRest) { Text("+30 s").bigLabel() }.buttonStyle(.glass).accessibilityLabel("30 Sekunden länger")
+                    Button(action: model.skipRest) { Text("Weiter").bigLabel() }.buttonStyle(.glassProminent)
+                }
+            } else if let hold = model.hold {
+                CountdownPanel(title: "Halten", range: hold) {
+                    Button(action: model.stopHold) { Text("Stopp").bigLabel() }.buttonStyle(.glass)
+                }
+            } else if let position = model.position {
+                let isDone = workout.draft.exercises[position.exercise].sets[position.set].isDone
+                Button { model.toggleSet(position) } label: {
+                    Label(isDone ? "Satz wieder öffnen" : "Satz abschliessen", systemImage: isDone ? "arrow.uturn.backward" : "checkmark").bigLabel()
+                }
+                .buttonStyle(.glassProminent)
+            } else {
+                Button { sheet = .finish } label: { Label("Training abschliessen", systemImage: "flag.checkered").bigLabel() }
+                    .buttonStyle(.glassProminent)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.bottom, 8)
+    }
+}
+
+enum WorkoutSheet: Identifiable, Hashable {
+    case flow, finish, swap(Int), muscles(String)
+    var id: Self { self }
+}
+
+enum WorkoutEnding { case save, discard }
+
+/// Trainingszeit nach der echten Uhr.
+struct WorkoutClock: View {
+    let workout: ActiveWorkout
+    var body: some View {
+        if let start = workout.runningSince {
+            Text(timerInterval: Date(milliseconds: start)...Date.distantFuture, countsDown: false).monospacedDigit().fixedSize()
+        } else {
+            Label(Duration.seconds(workout.elapsedSeconds).formatted(.time(pattern: .minuteSecond)), systemImage: "pause.fill")
+                .labelStyle(.titleAndIcon).monospacedDigit().accessibilityLabel("Uhr angehalten")
+        }
+    }
+}
+
+private struct CountdownPanel<Buttons: View>: View {
+    let title: String
+    let range: ClosedRange<Date>
+    @ViewBuilder let buttons: Buttons
+    @ScaledMetric(relativeTo: .largeTitle) private var size = 60.0
+
+    var body: some View {
+        VStack(spacing: 12) {
+            VStack(spacing: 0) {
+                Text(title).font(.headline).foregroundStyle(.secondary)
+                Text(timerInterval: range, countsDown: true)
+                    .font(.system(size: min(size, 100), weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .multilineTextAlignment(.center)
+            }
+            .accessibilityElement(children: .combine)
+            ProgressView(timerInterval: range, countsDown: true) {} currentValueLabel: {}
+                .accessibilityHidden(true)
+            HStack(spacing: 12) { buttons }
+        }
+        .padding(.top, 8)
+    }
+}

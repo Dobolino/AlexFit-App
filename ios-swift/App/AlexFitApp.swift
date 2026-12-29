@@ -8,8 +8,7 @@ struct AlexFitApp: App {
         WindowGroup {
             switch state {
             case .success(let state):
-                // Vorläufig: Die vier Tabs folgen in Phase 4.
-                NavigationStack { DataScreen(center: state.backups) }
+                RootView(state: state)
             case .failure(let error):
                 ContentUnavailableView {
                     Label("Daten nicht lesbar", systemImage: "externaldrive.badge.exclamationmark")
@@ -27,9 +26,11 @@ struct AlexFitApp: App {
 final class AppState {
     let store: DataStore
     let backups: BackupCenter
+    let workout: WorkoutModel
 
     init(storeURL: URL = DataStore.defaultURL) throws {
         store = try DataStore(url: storeURL)
         backups = BackupCenter(store: store, directory: storeURL.deletingLastPathComponent())
+        workout = WorkoutModel(store: store)
     }
 }

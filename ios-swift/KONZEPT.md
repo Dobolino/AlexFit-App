@@ -1,10 +1,10 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 und 3 fertig, als Nächstes Phase 4a
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2, 3 und 4a fertig, 4b wartet auf das OK zu den Bildschirmfotos
 
-**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs` und `Tools/generate-backup-fixtures.cjs`.
+**Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs` und `Tools/generate-workout-fixtures.cjs`.
 
-**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. Bis Phase 4 zeigt die App nur den vorläufigen Bildschirm «Daten».
+**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. «Daten» ist in «Heute» oben rechts erreichbar; Krafttraining, Cardio und Fortschritt sind noch Platzhalter.
 
 Vorlage ist die Web-App auf `main`, Commit `63fa4d5`, Version 2026.12.11.29. Wo README und Code sich widersprechen, gilt der Code. Beispiel: Die README nennt drei Phasen, der Code hat vier, darunter eine Deload-Woche.
 

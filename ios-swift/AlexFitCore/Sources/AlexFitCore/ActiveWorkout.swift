@@ -13,6 +13,8 @@ public struct ActiveWorkout: Hashable, Sendable {
     public var runningSince: Double?
     /// Ende der Satzpause in Millisekunden.
     public var restEndsAt: Double?
+    /// Beginn der Satzpause in Millisekunden, für den Fortschrittsbalken.
+    public var restStartedAt: Double?
 
     public init(id: String, startedAt: String, draft: WorkoutDraft, now: Double) {
         self.id = id; self.startedAt = startedAt; self.draft = draft
@@ -30,6 +32,15 @@ public struct ActiveWorkout: Hashable, Sendable {
     public mutating func resume(at now: Double) {
         if runningSince == nil { runningSince = now - elapsedSeconds * 1000 }
     }
+
+    public mutating func startRest(seconds: Int, at now: Double) {
+        restStartedAt = now
+        restEndsAt = now + Double(seconds) * 1000
+    }
+    public mutating func extendRest(by seconds: Int) {
+        if let end = restEndsAt { restEndsAt = end + Double(seconds) * 1000 }
+    }
+    public mutating func endRest() { restStartedAt = nil; restEndsAt = nil }
 
     public init?(json: JSONValue) {
         guard let entries = json["workoutExercises"]?.array, !entries.isEmpty,
@@ -59,6 +70,7 @@ public struct ActiveWorkout: Hashable, Sendable {
         elapsedSeconds = json["workoutElapsed"]?.number ?? 0
         runningSince = json["timerRunning"]?.bool == true ? json["timerStartTS"]?.number.positive : nil
         restEndsAt = json["restEndsAt"]?.number
+        restStartedAt = json["restStartedAt"]?.number
     }
 
     /// Schreibt die Einheit so, dass auch die Web-App sie öffnen kann. Unbekannte Felder bleiben.
@@ -75,6 +87,7 @@ public struct ActiveWorkout: Hashable, Sendable {
         json["timerRunning"] = .bool(runningSince != nil)
         json["timerStartTS"] = .number(runningSince ?? 0)
         json["restEndsAt"] = restEndsAt.map(JSONValue.number)
+        json["restStartedAt"] = restStartedAt.map(JSONValue.number)
         if json["workoutMode"] == nil { json["workoutMode"] = "home" }
         if json["customDay"] == nil {
             let day = TrainingPlan.phase(draft.phase).day(draft.dayID)
