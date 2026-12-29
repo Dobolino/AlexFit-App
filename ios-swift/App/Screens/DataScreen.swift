@@ -19,7 +19,7 @@ struct DataScreen: View {
     private var data: AppData { center.store.data }
 
     var body: some View {
-        Form {
+        ThemedForm {
             Section("Auf diesem iPhone") {
                 LabeledContent("Trainings", value: data[.history].count, format: .number)
                 LabeledContent("Cardio-Einträge", value: data[.cardio].count, format: .number)
@@ -144,7 +144,7 @@ struct ImportPreview: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            ThemedList {
                 Section {
                     Picker("Art", selection: $mode) {
                         Text("Hinzufügen").tag(ImportMode.merge)

@@ -20,6 +20,8 @@ public struct TodayFocus: Hashable, Sendable {
 public struct WeekDayStatus: Hashable, Sendable, Identifiable {
     public enum State: Sendable { case done, skipped, missed, planned, rest }
     public let day: Day
+    /// `rest`, ein Trainingstag oder eine Cardio-Art.
+    public let type: String
     public let title: String
     public let state: State
     public var id: Int { day.number }
@@ -55,15 +57,7 @@ extension AppData {
     public func customPlan(for dayID: String) -> [ExerciseTemplate]? {
         guard let id = meta["templateSchedule"]?[dayID]?.string,
               let template = self[.templates].first(where: { $0["id"]?.string == id }) else { return nil }
-        return template["exercises"]?.array?.compactMap { entry in
-            guard let name = entry["name"]?.string else { return nil }
-            return ExerciseTemplate(
-                name: name, muscle: entry["muscle"]?.string, sets: entry["sets"]?.integer, reps: entry["reps"]?.string,
-                bodyweight: entry["bw"]?.bool, restSeconds: entry["restTimer"]?.integer,
-                unit: entry["unit"]?.string.flatMap(MeasureUnit.init), targetSeconds: entry["targetSeconds"]?.integer,
-                weightBasis: entry["weightBasis"]?.string.map(WeightBasis.init(rawValue:)), note: entry["note"]?.string,
-                isMain: entry["main"]?.bool, startKg: entry["startKg"]?.number)
-        }
+        return template["exercises"]?.array?.compactMap(ExerciseTemplate.init(json:))
     }
 
     public func todayFocus(on today: Day) -> TodayFocus {
@@ -107,11 +101,10 @@ extension AppData {
         let trained = Set(workouts.filter(\.isCompleted).map(\.date)).union(cardio.map(\.date))
         return (0..<7).map { offset in
             let day = today.monday + offset, type = schedule.activity(on: day, phase: phase)
-            let title = TrainingPlan.phase(phase).day(type)?.name ?? CardioType(rawValue: type)?.title ?? "Ruhetag"
             let state: WeekDayStatus.State =
                 if trained.contains(day) { .done } else if skipped.contains(day) { .skipped }
                 else if type == PlannedSession.rest { .rest } else { day < today ? .missed : .planned }
-            return WeekDayStatus(day: day, title: title, state: state)
+            return WeekDayStatus(day: day, type: type, phase: phase, state: state)
         }
     }
 
@@ -123,5 +116,29 @@ extension AppData {
         }
         let days = last.days(to: today)
         return days >= 30 ? "Letzte Sicherung vor \(days) Tagen" : nil
+    }
+}
+
+extension AppData {
+    /// Der nächste geplante Tag nach heute, längstens zwei Wochen voraus.
+    public func nextTraining(after today: Day) -> WeekDayStatus? {
+        let phase = program(today: today).phase, schedule = schedule
+        return (1...14).lazy.map { today + $0 }.compactMap { day in
+            let type = schedule.activity(on: day, phase: phase)
+            return type == PlannedSession.rest ? nil : WeekDayStatus(day: day, type: type, phase: phase, state: .planned)
+        }.first
+    }
+}
+
+extension WeekDayStatus {
+    init(day: Day, type: String, phase: PhaseID, state: State) {
+        self.init(day: day, type: type, title: TrainingPlan.title(type, in: phase), state: state)
+    }
+}
+
+extension TrainingPlan {
+    /// Anzeigename für `rest`, einen Trainingstag oder eine Cardio-Art.
+    public static func title(_ type: String, in phase: PhaseID) -> String {
+        Self.phase(phase).day(type)?.name ?? CardioType(rawValue: type)?.title ?? "Ruhetag"
     }
 }

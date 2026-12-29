@@ -57,16 +57,18 @@ final class WorkoutModel {
 
     /// Liefert den Grund, falls das Training nicht starten kann.
     func start(dayID: String, today: Day) -> String? {
+        begin { try $0.startWorkout(dayID: dayID, at: .now, today: today) }
+    }
+
+    private func begin(_ change: (inout AppData) throws -> Void) -> String? {
         do {
-            try store.update { try $0.startWorkout(dayID: dayID, at: .now, today: today) }
+            try store.update(change)
             selection = nil
             summary = nil
             isPresented = true
             return nil
-        } catch let error as DraftError {
-            return error.rawValue
         } catch {
-            return error.localizedDescription
+            return AppState.text(error)
         }
     }
 
@@ -136,6 +138,39 @@ final class WorkoutModel {
         let context = context
         edit { try $0.draft.swapExercise(at: exercise, to: name, context: context) }
         selection = SetPosition(exercise: exercise, set: 0)
+    }
+
+    func add(_ exercise: ExerciseTemplate) {
+        let context = context
+        edit { try $0.draft.addExercise(exercise, context: context) }
+        if let count = workout?.draft.exercises.count { selection = SetPosition(exercise: count - 1, set: 0) }
+    }
+    func removeExercise(at index: Int) {
+        hold = nil
+        selection = nil
+        edit { try $0.draft.removeExercise(at: index) }
+    }
+
+    // MARK: Vorlagen
+
+    /// Startet eine eigene Vorlage. Liefert den Grund, falls es nicht geht.
+    func start(templateID: String, today: Day) -> String? {
+        begin { try $0.startTemplate(templateID, at: .now, today: today) }
+    }
+    func saveTemplate(named name: String) {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        do { try store.update { $0.saveTemplate(named: name, at: .now, today: Day(.now)) } } catch { message = AppState.text(error) }
+    }
+    /// Macht das eben beendete, veränderte Training zum neuen Standard.
+    func saveAsStandard(_ draft: WorkoutDraft) -> Bool {
+        do {
+            try store.update { $0.saveStandardPlan(draft, at: .now, today: Day(.now)) }
+            return true
+        } catch {
+            message = AppState.text(error)
+            return false
+        }
     }
 
     // MARK: Uhr, Pause, Notiz

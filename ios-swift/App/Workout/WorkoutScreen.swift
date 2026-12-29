@@ -3,15 +3,17 @@ import SwiftUI
 
 /// Das laufende Training im Vollbild. Der aktuelle Satz steht im Mittelpunkt, die Haupttaste unten beim Daumen.
 struct WorkoutScreen: View {
+    let state: AppState
     @Bindable var model: WorkoutModel
     @State private var sheet: WorkoutSheet?
     /// Speichern oder Verwerfen folgt erst, wenn das Blatt geschlossen ist. So sieht man auch Fehlermeldungen.
     @State private var ending: WorkoutEnding?
+    @State private var templateName: String?
 
     var body: some View {
         NavigationStack {
             if let summary = model.summary {
-                WorkoutSummaryView(summary: summary) { model.isPresented = false }
+                WorkoutSummaryView(model: model, summary: summary)
             } else if let workout = model.workout {
                 training(workout)
             }
@@ -26,11 +28,17 @@ struct WorkoutScreen: View {
         }
     }
 
+    private var asksForName: Binding<Bool> { Binding(get: { templateName != nil }, set: { if !$0 { templateName = nil } }) }
+
     private func training(_ workout: ActiveWorkout) -> some View {
         let count = workout.draft.completion
         return ScrollView {
             VStack(spacing: 16) {
-                ProgressView(value: Double(count.done), total: Double(max(1, count.total)))
+                HStack(spacing: 4) {
+                    ForEach(0..<count.total, id: \.self) { Capsule().fill($0 < count.done ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.line)) }
+                }
+                .frame(height: 6)
+                .accessibilityElement()
                     .accessibilityLabel("Fortschritt")
                     .accessibilityValue("\(count.done) von \(count.total) Sätzen erledigt")
                 if let position = model.position {
@@ -44,8 +52,8 @@ struct WorkoutScreen: View {
             .padding(.horizontal)
             .padding(.bottom)
         }
-        .background(Color(.systemGroupedBackground))
-        .safeAreaBar(edge: .bottom) { bottomBar(workout) }
+        .screenBackground()
+        .actionBar { bottomBar(workout) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -53,7 +61,7 @@ struct WorkoutScreen: View {
             }
             ToolbarItem(placement: .principal) {
                 VStack(spacing: 0) {
-                    Text(workout.draft.name).font(.headline)
+                    Text(workout.draft.name).font(.display(.headline))
                     WorkoutClock(workout: workout).font(.subheadline).foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
@@ -63,10 +71,17 @@ struct WorkoutScreen: View {
                 Menu("Mehr", systemImage: "ellipsis") {
                     Button(workout.runningSince == nil ? "Uhr fortsetzen" : "Uhr anhalten",
                            systemImage: workout.runningSince == nil ? "play" : "pause", action: model.toggleClock)
+                    Button("Beschwerden melden", systemImage: "cross.case") { sheet = .pain }
+                    Button("Als Vorlage speichern", systemImage: "square.and.arrow.down") { templateName = "\(workout.draft.name) (eigene)" }
                     Button("Training beenden", systemImage: "stop.fill") { sheet = .finish }
                 }
             }
         }
+        .alert("Als Vorlage speichern", isPresented: asksForName) {
+            TextField("Name", text: Binding(get: { templateName ?? "" }, set: { templateName = $0 }))
+            Button("Speichern") { model.saveTemplate(named: templateName ?? "") }
+            Button("Abbrechen", role: .cancel) {}
+        } message: { Text("Übungen, Sätze und Ziele, ohne Gewichte.") }
         .sheet(item: $sheet, onDismiss: {
             switch ending {
             case .save: model.finish()
@@ -80,43 +95,52 @@ struct WorkoutScreen: View {
                 case .flow: WorkoutFlowSheet(model: model)
                 case .swap(let index): SwapSheet(model: model, index: index)
                 case .muscles(let name): MuscleSheet(name: name)
+                case .add: AddExerciseSheet(model: model)
+                case .pain:
+                    NavigationStack {
+                        PainScreen(state: state, today: Day(.now), exercise: model.position.map { workout.draft.exercises[$0.exercise].definition.name } ?? "")
+                            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Schliessen", role: .close) { self.sheet = nil } } }
+                    }
                 case .finish: FinishSheet(model: model, ending: $ending)
                 }
             }
             // Deckend, damit die farbige Haupttaste nicht durchscheint.
-            .presentationBackground(Color(.systemGroupedBackground))
+            .presentationBackground(Color.screen)
         }
     }
 
     @ViewBuilder private func bottomBar(_ workout: ActiveWorkout) -> some View {
-        Group {
+        VStack(spacing: 10) {
             if let rest = model.rest {
                 CountdownPanel(title: "Pause", range: rest) {
-                    Button(action: model.extendRest) { Text("+30 s").bigLabel() }.buttonStyle(.glass).accessibilityLabel("30 Sekunden länger")
-                    Button(action: model.skipRest) { Text("Weiter").bigLabel() }.buttonStyle(.glassProminent)
+                    Button(action: model.extendRest) { Text("+30 s").bigLabel() }.buttonStyle(.bordered).accessibilityLabel("30 Sekunden länger")
+                    Button(action: model.skipRest) { Text("Weiter").bigLabel() }.buttonStyle(.borderedProminent)
                 }
             } else if let hold = model.hold {
                 CountdownPanel(title: "Halten", range: hold) {
-                    Button(action: model.stopHold) { Text("Stopp").bigLabel() }.buttonStyle(.glass)
+                    Button(action: model.stopHold) { Text("Stopp").bigLabel() }.buttonStyle(.bordered)
                 }
             } else if let position = model.position {
                 let isDone = workout.draft.exercises[position.exercise].sets[position.set].isDone
                 Button { model.toggleSet(position) } label: {
-                    Label(isDone ? "Satz wieder öffnen" : "Satz abschliessen", systemImage: isDone ? "arrow.uturn.backward" : "checkmark").bigLabel()
+                    Label(isDone ? "Satz \(position.set + 1) wieder öffnen" : "Satz \(position.set + 1) abschliessen", systemImage: isDone ? "arrow.uturn.backward" : "checkmark").bigLabel()
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.borderedProminent)
+                HStack(spacing: 10) {
+                    Button { model.addSet(to: position.exercise) } label: { Text("+ Satz").frame(maxWidth: .infinity, minHeight: 34) }.accessibilityLabel("Satz ergänzen")
+                    Button { sheet = .swap(position.exercise) } label: { Text("Übung tauschen").frame(maxWidth: .infinity, minHeight: 34) }
+                }
+                .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7).buttonStyle(.bordered)
             } else {
                 Button { sheet = .finish } label: { Label("Training abschliessen", systemImage: "flag.checkered").bigLabel() }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.borderedProminent)
             }
         }
-        .padding(.horizontal)
-        .padding(.bottom, 8)
     }
 }
 
 enum WorkoutSheet: Identifiable, Hashable {
-    case flow, finish, swap(Int), muscles(String)
+    case flow, add, pain, finish, swap(Int), muscles(String)
     var id: Self { self }
 }
 
@@ -144,9 +168,9 @@ private struct CountdownPanel<Buttons: View>: View {
     var body: some View {
         VStack(spacing: 12) {
             VStack(spacing: 0) {
-                Text(title).font(.headline).foregroundStyle(.secondary)
+                Text(title).caps().foregroundStyle(.secondary)
                 Text(timerInterval: range, countsDown: true)
-                    .font(.system(size: min(size, 100), weight: .semibold, design: .rounded))
+                    .font(.system(size: min(size, 100), weight: .black).width(.condensed))
                     .monospacedDigit()
                     .multilineTextAlignment(.center)
             }

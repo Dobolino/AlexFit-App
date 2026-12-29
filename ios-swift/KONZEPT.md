@@ -1,10 +1,10 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2, 3 und 4a fertig, 4b wartet auf das OK zu den Bildschirmfotos
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2, 3 und 4 fertig, als Nächstes Phase 5
 
 **Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs` und `Tools/generate-workout-fixtures.cjs`.
 
-**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. «Daten» ist in «Heute» oben rechts erreichbar; Krafttraining, Cardio und Fortschritt sind noch Platzhalter.
+**App testen:** `AlexFit.xcodeproj` in Xcode öffnen, Schema `AlexFit`, dann Cmd+U. «Daten» ist in «Heute» oben rechts erreichbar; Cardio und Fortschritt sind noch Platzhalter.
 
 Vorlage ist die Web-App auf `main`, Commit `63fa4d5`, Version 2026.12.11.29. Wo README und Code sich widersprechen, gilt der Code. Beispiel: Die README nennt drei Phasen, der Code hat vier, darunter eine Deload-Woche.
 
@@ -219,13 +219,16 @@ Vier Tabs: **Heute** (Blau, `sun.max`), **Krafttraining** (Violett, `dumbbell`),
 
 - Während der Pause steht dort gross die Restzeit, mit «+30 s» und «Weiter».
 - Die wichtigsten Tasten liegen unten, erreichbar mit dem Daumen.
-- Der ganze Ablauf mit allen Übungen öffnet sich als Blatt.
+- Darunter steht, was als Nächstes kommt. Der ganze Ablauf öffnet sich als Blatt; dort lassen sich Übungen ergänzen und entfernen.
 - Das Training läuft im Vollbild. Verkleinert bleibt es über der Tableiste sichtbar.
 
 ### Gestaltung
 
 - Liquid Glass kommt von den Standardbausteinen: Tableiste, Werkzeugleiste, Blätter, Tasten. Zahlen, Listen und Diagramme stehen auf ruhigen Flächen ohne Glas.
-- SF Pro und SF Symbols, Systemfarben für Text und Flächen, Tabfarbe nur als Akzent.
+- Richtung nach dem Redesign vom 29.12.2026: umrandete Karten, schmale, fette Titel, kleine Überschriften in Grossbuchstaben, Farbstreifen pro Trainingstag, Grün für erledigt, Gold für Rekorde. Dunkel fast schwarz, hell bleibt möglich.
+- SF Pro (Titel in der schmalen Variante) und SF Symbols; Tabfarbe als Akzent.
+- Nicht übernommen: Umschalter Home/Gym (Gym ist archiviert), Serie in Wochen (die Web-App zählt Tage), fester Name und Lob ohne Grundlage.
+- Die Haupttasten im Training stehen auf einer deckenden Leiste, damit kein Text durchscheint.
 - Farbe ist nie das einzige Zeichen. Wichtige Tasten sind mindestens 60 Punkte hoch.
 - Grosse Schrift, VoiceOver, «Bewegung reduzieren» und «Transparenz reduzieren» prüfe ich für jeden Bildschirm.
 
@@ -311,6 +314,13 @@ Vibration, Stummschalter und Fokus, Alarme am echten Sperrbildschirm, deine Heal
 | Import beschädigt Daten | Prüfung, Vorschau, automatische Sicherung, Rückgängig |
 | Echte Daten gelangen ins öffentliche Repo | Nur erfundene Testdaten; Backups werden von Git ignoriert |
 | Intervallwechsel bei gesperrtem iPhone unzuverlässig | Test auf dem Gerät, bevor ich mich festlege |
+
+### Abweichungen von der Web-App (Phase 4b)
+
+- «Krank» und «Ferien» frieren den echten Stand der Serie ein. Die Web-App setzt dabei immer 0.
+- Eine Vorlage speichert die tatsächliche Zahl der Sätze. Wird sie gelöscht, gilt für den Tag wieder der Plan der Phase.
+- «Flexible Reserve» lehnt auch Tage ab, die der Standardplan belegt.
+- Mindestens eine Übung bleibt immer im Training.
 
 ## 10. Offene Fragen
 

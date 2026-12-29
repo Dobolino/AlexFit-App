@@ -49,13 +49,7 @@ public struct ActiveWorkout: Hashable, Sendable {
         guard let name = json["customDay"]?["name"]?.string ?? TrainingPlan.phase(phase).day(dayID)?.name else { return nil }
         var exercises: [DraftExercise] = []
         for entry in entries {
-            guard let name = entry["name"]?.string, !name.isEmpty, let sets = entry["setData"]?.array else { return nil }
-            let template = ExerciseTemplate(
-                name: name, muscle: entry["muscle"]?.string, sets: entry["sets"]?.integer, reps: entry["reps"]?.string,
-                bodyweight: entry["bw"]?.bool, restSeconds: entry["restTimer"]?.integer,
-                unit: entry["unit"]?.string.flatMap(MeasureUnit.init), targetSeconds: entry["targetSeconds"]?.integer,
-                weightBasis: entry["weightBasis"]?.string.map(WeightBasis.init(rawValue:)), note: entry["note"]?.string,
-                isMain: entry["main"]?.bool, startKg: entry["startKg"]?.number)
+            guard let template = ExerciseTemplate(json: entry), let sets = entry["setData"]?.array else { return nil }
             exercises.append(DraftExercise(
                 definition: ExerciseDefinition(template), isAdded: entry["_added"]?.bool ?? false,
                 sets: sets.map {
@@ -126,9 +120,7 @@ public struct ActiveWorkout: Hashable, Sendable {
             return entry
         })
         if json["workoutBaselineSignature"] == nil {
-            json["workoutBaselineSignature"] = .string(draft.exercises.map {
-                "\($0.definition.name)|\($0.sets.count)|\($0.definition.reps ?? "")|\($0.definition.bodyweight ? 1 : 0)"
-            }.joined(separator: ";;"))
+            json["workoutBaselineSignature"] = .string(draft.signature)
         }
         return json
     }

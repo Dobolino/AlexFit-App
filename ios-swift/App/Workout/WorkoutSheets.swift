@@ -6,10 +6,12 @@ struct WorkoutFlowSheet: View {
     let model: WorkoutModel
     @Environment(\.dismiss) private var dismiss
     @State private var removing: Int?
+    @State private var removingExercise: Int?
+    @State private var isAdding = false
 
     var body: some View {
         NavigationStack {
-            List {
+            ThemedList {
                 if let draft = model.workout?.draft {
                     ForEach(draft.exercises.indices, id: \.self) { index in
                         let exercise = draft.exercises[index], isBlocked = model.context.blocked.contains(exercise.definition.name)
@@ -20,9 +22,10 @@ struct WorkoutFlowSheet: View {
                                     if draft.removingLastSetNeedsConfirmation(in: index) { removing = index } else { model.removeLastSet(from: index) }
                                 }
                                 .font(.subheadline).foregroundStyle(.secondary)
-                                .confirmationDialog("Satz mit Werten entfernen?", isPresented: Binding(get: { removing == index }, set: { if !$0 { removing = nil } }), titleVisibility: .visible) {
-                                    Button("Entfernen", role: .destructive) { model.removeLastSet(from: index) }
-                                }
+                            }
+                            if draft.exercises.count > 1 {
+                                Button("Übung entfernen", systemImage: "trash") { removingExercise = index }
+                                    .font(.subheadline).foregroundStyle(.secondary)
                             }
                         } header: {
                             Text(ExerciseCatalog.shared.title(exercise.definition.name))
@@ -30,8 +33,19 @@ struct WorkoutFlowSheet: View {
                             if isBlocked { Label("Diese Übung ist gesperrt.", systemImage: "nosign") }
                         }
                     }
+                    Button("Übung hinzufügen", systemImage: "plus") { isAdding = true }
                 }
             }
+            .screenBackground()
+            .sheet(isPresented: $isAdding) { AddExerciseSheet(model: model).presentationBackground(Color.screen) }
+            .alert("Satz mit Werten entfernen?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), presenting: removing) { index in
+                Button("Entfernen", role: .destructive) { model.removeLastSet(from: index) }
+                Button("Abbrechen", role: .cancel) {}
+            }
+            .alert("Übung aus dieser Einheit entfernen?", isPresented: Binding(get: { removingExercise != nil }, set: { if !$0 { removingExercise = nil } }), presenting: removingExercise) { index in
+                Button("Entfernen", role: .destructive) { model.removeExercise(at: index) }
+                Button("Abbrechen", role: .cancel) {}
+            } message: { _ in Text("Erfasste Sätze dieser Übung gehen verloren.") }
             .navigationTitle("Ablauf")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig", role: .confirm) { dismiss() } } }
@@ -81,7 +95,7 @@ struct SwapSheet: View {
                     if options.isEmpty {
                         ContentUnavailableView("Keine Alternative hinterlegt", systemImage: "arrow.left.arrow.right")
                     } else {
-                        List {
+                        ThemedList {
                             Section("Statt \(catalog.title(name))") {
                                 ForEach(options, id: \.self) { option in
                                     Button {
@@ -133,7 +147,7 @@ struct FinishSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            ThemedForm {
                 if let count = model.workout?.draft.completion {
                     Section { Text(description(count)) }
                     if count.done > 0 {
@@ -156,15 +170,16 @@ struct FinishSheet: View {
                     Section {
                         Button("Training verwerfen", role: .destructive) { confirmsDiscard = true }
                             .frame(maxWidth: .infinity)
-                            .confirmationDialog("Dieses Training wirklich verwerfen?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
-                                Button("Verwerfen", role: .destructive) {
-                                    ending = .discard
-                                    dismiss()
-                                }
-                            } message: { Text("Alle Sätze dieser Einheit gehen verloren.") }
                     }
                 }
             }
+            .alert("Dieses Training wirklich verwerfen?", isPresented: $confirmsDiscard) {
+                Button("Verwerfen", role: .destructive) {
+                    ending = .discard
+                    dismiss()
+                }
+                Button("Abbrechen", role: .cancel) {}
+            } message: { Text("Alle Sätze dieser Einheit gehen verloren.") }
             .navigationTitle("Training beenden")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Weitertrainieren") { model.setNote(note); dismiss() } } }
@@ -181,54 +196,55 @@ struct FinishSheet: View {
     }
 }
 
-struct WorkoutSummaryView: View {
-    let summary: WorkoutSummary
-    let close: () -> Void
+/// Übungen aus der Bibliothek. Bereits enthaltene fehlen, gesperrte sind nicht wählbar.
+struct AddExerciseSheet: View {
+    let model: WorkoutModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+    @State private var muscle: String?
 
     var body: some View {
-        List {
-            Section {
-                VStack(spacing: 8) {
-                    Image(systemName: "checkmark.circle.fill").font(.system(size: 52)).foregroundStyle(.tint).accessibilityHidden(true)
-                    Text(summary.isPartial ? "Teiltraining gespeichert" : "Training abgeschlossen").font(.title2.bold())
-                    Text(summary.name).foregroundStyle(.secondary)
-                    if summary.isPartial {
-                        Text("Der geplante Trainingstag gilt damit noch nicht als vollständig erledigt.").font(.subheadline).multilineTextAlignment(.center)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .listRowBackground(Color.clear)
-            }
-            Section {
-                LabeledContent("Dauer", value: Duration.seconds(summary.seconds).formatted(.time(pattern: summary.seconds >= 3600 ? .hourMinuteSecond : .minuteSecond)))
-                LabeledContent("Sätze", value: "\(summary.done) von \(summary.total)")
-                if summary.volume > 0 {
-                    LabeledContent("Volumen", value: "\(summary.volume.formatted(.number.precision(.fractionLength(0)))) kg")
-                }
-                LabeledContent("Neue Bestleistungen", value: "\(summary.recordCount)")
-            } footer: {
-                if summary.volume > 0 {
-                    Text("Volumen = eingegebene Last × Wiederholungen. Angaben pro Hantel werden nicht verdoppelt; Körpergewicht und Zeitsätze zählen nicht mit.")
-                }
-            }
-            ForEach(Array(summary.exercises.enumerated()), id: \.offset) { _, exercise in
-                Section(ExerciseCatalog.shared.title(exercise.name)) {
-                    ForEach(Array(exercise.sets.enumerated()), id: \.offset) { index, set in
-                        LabeledContent {
-                            Text(set.rpe.map { "RPE \(Int($0))" } ?? "")
-                        } label: {
-                            HStack {
-                                Text("\(index + 1).").foregroundStyle(.secondary)
-                                Text(set.text(bodyweight: exercise.bodyweight ?? false))
-                                if set.isRecord == true { Image(systemName: "star.fill").foregroundStyle(.tint).accessibilityLabel("Bestleistung") }
-                            }
-                        }
-                    }
-                }
-            }
+        let catalog = ExerciseCatalog.shared, used = Set(model.workout?.draft.exercises.map(\.definition.name) ?? []), blocked = model.context.blocked
+        let groups = Array(Set(catalog.library.compactMap(\.muscle))).sorted()
+        let found = catalog.library.filter {
+            !used.contains($0.name) && (muscle == nil || $0.muscle == muscle)
+                && (search.isEmpty || catalog.title($0.name).localizedStandardContains(search) || $0.name.localizedStandardContains(search))
         }
-        .safeAreaBar(edge: .bottom) {
-            Button(action: close) { Text("Fertig").bigLabel() }.buttonStyle(.glassProminent).padding(.horizontal).padding(.bottom, 8)
+        NavigationStack {
+            ThemedList { ForEach(found, id: \.name) { exercise in
+                let isBlocked = blocked.contains(exercise.name)
+                Button {
+                    model.add(exercise)
+                    dismiss()
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(catalog.title(exercise.name))
+                            Text("\((exercise.muscle ?? "").swiss) · \(exercise.sets ?? 3) × \(exercise.reps ?? "offen")").font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if isBlocked { Label("Gesperrt", systemImage: "nosign").font(.subheadline).foregroundStyle(.secondary) }
+                    }
+                    .frame(minHeight: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain).disabled(isBlocked)
+            } }
+            .overlay { if found.isEmpty { ContentUnavailableView.search(text: search) } }
+            .screenBackground()
+            .searchable(text: $search, prompt: "Übung suchen")
+            .navigationTitle("Übung hinzufügen").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen", role: .cancel) { dismiss() } }
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Picker("Muskelgruppe", selection: $muscle) {
+                            Text("Alle Muskelgruppen").tag(String?.none)
+                            ForEach(groups, id: \.self) { Text($0.swiss).tag(String?.some($0)) }
+                        }
+                    } label: { Label("Muskelgruppe", systemImage: muscle == nil ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill") }
+                    .accessibilityValue(muscle?.swiss ?? "Alle")
+                }
+            }
         }
     }
 }

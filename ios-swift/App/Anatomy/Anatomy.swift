@@ -25,11 +25,7 @@ struct MuscleSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if let anatomy = Anatomy.shared {
-                        HStack(spacing: 24) {
-                            BodyFigure(title: "Vorne", shapes: anatomy.front, originX: 0, primary: ids(primary, anatomy), secondary: ids(secondary, anatomy))
-                            BodyFigure(title: "Hinten", shapes: anatomy.back, originX: 37, primary: ids(primary, anatomy), secondary: ids(secondary, anatomy))
-                        }
-                        .frame(maxWidth: .infinity)
+                        BodyFigures(anatomy: anatomy, primary: primary, secondary: secondary)
                     }
                     legend("Hauptmuskeln", primary, opacity: 1)
                     legend("Unterstützend", secondary, opacity: 0.35)
@@ -48,8 +44,6 @@ struct MuscleSheet: View {
         .presentationDetents([.large])
     }
 
-    private func ids(_ keys: [String], _ anatomy: Anatomy) -> Set<String> { Set(keys.flatMap { anatomy.regions[$0] ?? [] }) }
-
     @ViewBuilder private func legend(_ title: String, _ keys: [String], opacity: Double) -> some View {
         let labels = keys.compactMap { ExerciseCatalog.shared.muscleLabels[$0] }
         if !labels.isEmpty {
@@ -62,10 +56,36 @@ struct MuscleSheet: View {
     }
 }
 
+/// Vorder- und Rückseite mit markierten Muskeln.
+struct BodyFigures: View {
+    let anatomy: Anatomy
+    let primary: [String]
+    var secondary: [String] = []
+    var height: CGFloat = 340
+    var showsTitles = true
+
+    var body: some View {
+        HStack(spacing: showsTitles ? 24 : 6) {
+            BodyFigure(title: showsTitles ? "Vorne" : nil, shapes: anatomy.front, originX: 0, height: height, primary: ids(primary), secondary: ids(secondary))
+            BodyFigure(title: showsTitles ? "Hinten" : nil, shapes: anatomy.back, originX: 37, height: height, primary: ids(primary), secondary: ids(secondary))
+        }
+        .frame(maxWidth: .infinity)
+    }
+    private func ids(_ keys: [String]) -> Set<String> { Set(keys.flatMap { anatomy.regions[$0] ?? [] }) }
+}
+
+extension PlanDay {
+    /// Hauptmuskeln aller Übungen.
+    static func muscles(of names: [String]) -> [String] {
+        Array(Set(names.flatMap { ExerciseCatalog.shared.muscles[$0]?.primary ?? [] })).sorted()
+    }
+}
+
 private struct BodyFigure: View {
-    let title: String
+    let title: String?
     let shapes: [[String]]
     let originX: CGFloat
+    let height: CGFloat
     let primary: Set<String>
     let secondary: Set<String>
 
@@ -85,11 +105,11 @@ private struct BodyFigure: View {
                     } else {
                         context.fill(path, with: .color(Color(.systemGray4)))
                     }
-                    context.stroke(path, with: .color(Color(.systemGroupedBackground)), lineWidth: 0.15)
+                    context.stroke(path, with: .color(Color.screen), lineWidth: 0.15)
                 }
             }
-            .frame(height: 340)
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            .frame(height: height)
+            if let title { Text(title).font(.caption).foregroundStyle(.secondary) }
         }
         .frame(maxWidth: .infinity)
         .accessibilityHidden(true)

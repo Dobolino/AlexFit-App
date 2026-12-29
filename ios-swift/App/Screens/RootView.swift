@@ -30,12 +30,6 @@ enum AppTab: String, CaseIterable {
     }
 }
 
-extension Color {
-    /// Das Systemviolett wirkt fast wie Magenta. Dieses ist klar violett und in beiden Darstellungen gut lesbar.
-    static let violet = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-        ? UIColor(red: 0.58, green: 0.42, blue: 1, alpha: 1) : UIColor(red: 0.43, green: 0.24, blue: 0.92, alpha: 1) })
-}
-
 struct RootView: View {
     let state: AppState
     @State private var tab = AppTab.today
@@ -48,18 +42,22 @@ struct RootView: View {
             Tab(AppTab.today.title, systemImage: AppTab.today.symbol, value: .today) {
                 TodayScreen(state: state, today: today, tab: $tab)
             }
-            ForEach([AppTab.strength, .cardio, .progress], id: \.self) { tab in
+            Tab(AppTab.strength.title, systemImage: AppTab.strength.symbol, value: .strength) {
+                StrengthScreen(state: state, today: today, tab: $tab)
+            }
+            ForEach([AppTab.cardio, .progress], id: \.self) { tab in
                 Tab(tab.title, systemImage: tab.symbol, value: tab) { UpcomingScreen(tab: tab) }
             }
         }
         .tint(tab.color)
         .workoutAccessory(state.workout)
         .fullScreenCover(isPresented: $workout.isPresented, onDismiss: state.workout.dismissed) {
-            WorkoutScreen(model: state.workout).tint(AppTab.strength.color)
+            WorkoutScreen(state: state, model: state.workout).tint(AppTab.strength.color)
         }
         .sensoryFeedback(.warning, trigger: state.workout.finishedRests)
         .task(id: state.workout.workout?.restEndsAt) { await state.workout.waitForRestEnd() }
         .onChange(of: scenePhase) { today = Day(.now) }
+        .onChange(of: today) { try? state.store.update { $0.extendPhaseForSickness(today: today) } }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in today = Day(.now) }
     }
 }

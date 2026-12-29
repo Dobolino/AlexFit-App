@@ -17,6 +17,12 @@ public struct WorkoutSummary: Hashable, Sendable {
     /// Eingegebene Last × Wiederholungen
     public let volume: Double
     public let exercises: [ExerciseRecord]
+    /// Das Training, falls du Übungen oder Sätze verändert hast. Es kann neuer Standard werden.
+    public let changedPlan: WorkoutDraft?
+    /// Veränderung des Volumens gegenüber der letzten vollständigen gleichen Einheit, 0.04 = 4 % mehr.
+    public let volumeChange: Double?
+    /// Bisherige Bestwerte der Übungen mit neuem Rekord.
+    public let previousBests: [String: PersonalRecord]
     public var recordCount: Int { exercises.count { $0.unit != .seconds && $0.hasRecord } }
 }
 
@@ -26,9 +32,7 @@ extension AppData {
         let program = program(today: today), context = workoutContext(today: today)
         guard let day = TrainingPlan.phase(program.phase).day(dayID) else { throw .unknown }
         let draft = try WorkoutDraft(day: day, exercises: customPlan(for: dayID), cycleStart: program.cycleStart, today: today, context: context)
-        let milliseconds = (now.timeIntervalSince1970 * 1000).rounded(.down)
-        values["activeSession"] = nil
-        activeWorkout = ActiveWorkout(id: "h\(UUID().uuidString.lowercased())", startedAt: Self.timestamp(now), draft: draft, now: milliseconds)
+        begin(draft, at: now)
     }
 
     /// Speichert das laufende Training im Verlauf, im Format der Web-App, und beendet es.
@@ -58,10 +62,19 @@ extension AppData {
             "exercises": .array(records.map(\.webJSON)),
         ]
         if !note.isEmpty { entry["note"] = .string(note) }
+        let changed = count.isComplete && draft.dayID != Self.templateDayID
+            && session?["workoutBaselineSignature"]?.string != draft.signature
+        let last = context.history.filter { $0.dayID == draft.dayID && $0.name == draft.name && $0.isCompleted }.max { $0.date < $1.date }
+        let before = last.map { Performance.volume($0.exercises) } ?? 0
+        let change = count.isComplete && before > 0 && volume > 0 ? volume / before - 1 : nil
+        let improved = Set(records.filter(\.hasRecord).map(\.name))
+        let bests = Dictionary(uniqueKeysWithValues: Performance.records(in: context.history, phase: draft.phase, catalog: context.catalog)
+            .filter { improved.contains($0.exercise) }.map { ($0.exercise, $0) })
         self[.history].append(entry)
         values["activeSession"] = nil
         return WorkoutSummary(name: draft.name, isPartial: !count.isComplete, seconds: seconds, done: count.done,
-                              total: count.total, volume: volume, exercises: records)
+                              total: count.total, volume: volume, exercises: records, changedPlan: changed ? draft : nil,
+                              volumeChange: change, previousBests: bests)
     }
 
     static func timestamp(_ date: Date) -> String {

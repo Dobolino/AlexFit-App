@@ -33,6 +33,7 @@ public enum DraftError: String, Error, Sendable {
     case incomplete = "Zuerst gültige Wiederholungen / Sekunden und Last erfassen."
     case nothingToCopy = "Zuerst einen Satz abschliessen; danach muss ein offener Satz folgen."
     case lastSet = "Mindestens ein Satz bleibt."
+    case lastExercise = "Mindestens eine Übung bleibt. Du kannst das Training verwerfen."
     case unknown = "Dieser Satz ist nicht vorhanden."
 }
 
