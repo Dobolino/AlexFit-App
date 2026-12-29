@@ -21,6 +21,8 @@ struct CardioScreen: View {
             .navigationDestination(for: CardioDestination.self) { _ in CardioHistoryScreen(state: state, today: today) }
         }
         .sheet(item: $form) { CardioForm(state: state, target: $0) }
+        // Nach dem Ändern oder Löschen stimmte die Meldung «gespeichert» nicht mehr.
+        .onChange(of: form == nil) { model.dismissSaved() }
         .problemAlert("Nicht gespeichert", $model.message)
     }
 }
@@ -47,6 +49,7 @@ private struct CardioSetup: View {
         ScrollView {
             VStack(spacing: 14) {
                 if let saved = state.cardio.saved { savedCard(saved) }
+                HealthQuestions()
                 if let plan = plan(data) { Card { Label(plan, systemImage: "calendar").font(.subheadline) } }
                 Card {
                     VStack(alignment: .leading, spacing: 16) {

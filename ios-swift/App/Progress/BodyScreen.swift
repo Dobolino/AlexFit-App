@@ -125,6 +125,7 @@ struct BodyForm: View {
                     NumberField(title: target.measure.rawValue, unit: target.measure.unit, text: $value).focused($isFocused)
                 } footer: {
                     if !target.isEditing, let old = isWaist ? waist?.cm : weight?.kg { Text("Für diesen Tag gibt es schon \(target.measure.text(old)). Der neue Wert ersetzt ihn.") }
+                    if !isWaist, !target.isEditing, day != Day(.now), state.health.isOn(.body) { Text("Nachgetragenes Gewicht hat keine Uhrzeit und kommt darum nicht in Apple Health.") }
                 }
                 if !isWaist {
                     Section("Freiwillig") {
@@ -156,7 +157,7 @@ struct BodyForm: View {
             if isWaist { return try data.saveWaist(WaistEntry(date: day, cm: number)) }
             // Beim Ersetzen bleiben Körperfett und Notiz erhalten, wenn du nichts Neues eingibst.
             let old = target.isEditing ? nil : data.weights.last { $0.date == day }
-            try data.saveWeight(WeightEntry(date: day, kg: number, bodyFat: decimal(bodyFat) ?? old?.bodyFat), note: note.isEmpty && old != nil ? data.weightNote(on: day) : note)
+            try data.saveWeight(WeightEntry(date: day, kg: number, bodyFat: decimal(bodyFat) ?? old?.bodyFat), note: note.isEmpty && old != nil ? data.weightNote(on: day) : note, at: .now)
         }
     }
     private func finish(_ change: (inout AppData) throws -> Void) {

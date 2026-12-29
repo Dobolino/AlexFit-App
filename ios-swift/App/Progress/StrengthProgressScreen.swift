@@ -82,7 +82,7 @@ struct StrengthProgressScreen: View {
                         HStack { Text(item.muscle.swiss); Spacer(); Text("\(item.sets)").fontWeight(.semibold).monospacedDigit() }
                         GeometryReader { Capsule().fill(Color.flame).frame(width: max(6, $0.size.width * Double(item.sets) / Double(max(1, most)))) }.frame(height: 6)
                     }
-                    .accessibilityElement(children: .ignore).accessibilityLabel("\(item.muscle.swiss), \(item.sets) Sätze")
+                    .accessibilityElement(children: .ignore).accessibilityLabel("\(item.muscle.swiss), \(item.sets) \(item.sets == 1 ? "Satz" : "Sätze")")
                 }
                 Text("Ohne Übungen auf Zeit.").font(.footnote).foregroundStyle(.secondary)
             }

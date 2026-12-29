@@ -62,6 +62,9 @@ extension AppData {
             "exercises": .array(records.map(\.webJSON)),
         ]
         if !note.isEmpty { entry["note"] = .string(note) }
+        if let start = LogEntry.start(["startedAt": .string(workout.startedAt)]) {
+            entry[Self.iPhoneKey] = ClockTimes(start: start.timeIntervalSince1970 * 1000, end: workout.pausedAt ?? now.timeIntervalSince1970 * 1000, pauses: workout.pauses).json
+        }
         let changed = count.isComplete && draft.dayID != Self.templateDayID
             && session?["workoutBaselineSignature"]?.string != draft.signature
         let last = context.history.filter { $0.dayID == draft.dayID && $0.name == draft.name && $0.isCompleted }.max { $0.date < $1.date }

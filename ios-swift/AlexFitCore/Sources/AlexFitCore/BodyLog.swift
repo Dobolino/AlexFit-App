@@ -45,7 +45,8 @@ extension AppData {
     public func weightNote(on day: Day) -> String { self[.weights].last { $0["date"]?.day == day }?["note"]?.string ?? "" }
 
     /// Ein Wert pro Tag. Gibt es schon einen, wird er ersetzt; weitere Angaben darin bleiben.
-    public mutating func saveWeight(_ entry: WeightEntry, note: String) throws(BodyError) {
+    /// `now` ist die Uhrzeit der Eingabe. Gemerkt wird sie nur für Werte von heute, sonst wäre sie erfunden.
+    public mutating func saveWeight(_ entry: WeightEntry, note: String, at now: Date? = nil, timeZone: TimeZone = .current) throws(BodyError) {
         guard WeightEntry.validKg.contains(entry.kg) else { throw .weight }
         if let bodyFat = entry.bodyFat, !WeightEntry.validBodyFat.contains(bodyFat) { throw .bodyFat }
         var list = self[.weights]
@@ -54,6 +55,7 @@ extension AppData {
         json["kg"] = .number(entry.kg)
         json["bf"] = entry.bodyFat.map(JSONValue.number)
         json["note"] = .string(note.trimmingCharacters(in: .whitespacesAndNewlines))
+        if let now, json[Self.iPhoneKey] == nil, Day(now, timeZone: timeZone) == entry.date { json[Self.iPhoneKey] = ["at": .number((now.timeIntervalSince1970 * 1000).rounded())] }
         if let index { list[index] = json } else { list.append(json) }
         self[.weights] = Self.byDate(list)
     }

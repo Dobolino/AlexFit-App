@@ -41,6 +41,9 @@ public struct CardioSession: Hashable, Codable, Sendable {
     /// Alle Intervalle vollständig absolviert.
     public private(set) var isComplete = false
     private var anchor: Int
+    /// Manuelle Pausen mit echter Uhrzeit, je Beginn und Ende. Fehlt bei Einheiten aus älteren Versionen.
+    public private(set) var pauses: [[Int]]?
+    private var pausedAt: Int?
 
     /// Ohne `intervals` startet ein freies Training.
     public init(type: CardioType, intervals: Intervals? = nil, at now: Int) {
@@ -51,10 +54,13 @@ public struct CardioSession: Hashable, Codable, Sendable {
         remainingMs = intervals.map { $0.workSeconds * 1000 } ?? 0
         anchor = now
         startedAt = now
+        pauses = []
     }
 
     /// Letzter gespeicherter Stand der laufenden Zeit.
     public var lastSync: Int { anchor }
+    /// Ende der Trainingszeit. Eine Pause am Schluss zählt nicht dazu.
+    public var endedAt: Int? { status == .finished ? pausedAt ?? anchor : nil }
 
     /// Ende der laufenden Phase.
     public var phaseEndsAt: Int? { status == .running && mode == .intervals ? anchor + remainingMs : nil }
@@ -79,15 +85,21 @@ public struct CardioSession: Hashable, Codable, Sendable {
 
     public mutating func pause(at now: Int) {
         sync(at: now)
-        if status == .running { status = .paused }
+        pauseAtLastSync()
     }
 
     /// Hält beim letzten gespeicherten Stand an, zum Beispiel nach einem Neustart. Die Zeit seither zählt nicht.
-    public mutating func pauseAtLastSync() { if status == .running { status = .paused } }
+    public mutating func pauseAtLastSync() {
+        guard status == .running else { return }
+        status = .paused
+        pausedAt = anchor
+    }
 
     public mutating func resume(at now: Int) {
         guard status == .paused else { return }
         status = .running
+        if let pausedAt, now > pausedAt { pauses?.append([pausedAt, now]) }
+        pausedAt = nil
         anchor = now
     }
 

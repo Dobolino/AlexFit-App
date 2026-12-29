@@ -35,12 +35,15 @@ final class AppState {
     let backups: BackupCenter
     let workout: WorkoutModel
     let cardio: CardioModel
+    let health: HealthSync
 
-    init(storeURL: URL = DataStore.defaultURL) throws {
+    init(storeURL: URL = DataStore.defaultURL, gateway: any HealthGateway = HealthKitGateway()) throws {
         store = try DataStore(url: storeURL)
         backups = BackupCenter(store: store, directory: storeURL.deletingLastPathComponent())
         workout = WorkoutModel(store: store)
         cardio = CardioModel(store: store)
+        health = HealthSync(store: store, directory: storeURL.deletingLastPathComponent(), gateway: gateway)
+        backups.didReplaceData = { [health] in health.keepEntriesMissingInData() }
         try? store.update { $0.extendPhaseForSickness(today: Day(.now)) }
     }
 

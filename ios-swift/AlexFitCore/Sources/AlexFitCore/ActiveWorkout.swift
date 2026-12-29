@@ -15,6 +15,9 @@ public struct ActiveWorkout: Hashable, Sendable {
     public var restEndsAt: Double?
     /// Beginn der Satzpause in Millisekunden, für den Fortschrittsbalken.
     public var restStartedAt: Double?
+    /// Angehaltene Uhr mit echter Uhrzeit, je Beginn und Ende in Millisekunden.
+    public private(set) var pauses: [[Double]] = []
+    public private(set) var pausedAt: Double?
 
     public init(id: String, startedAt: String, draft: WorkoutDraft, now: Double) {
         self.id = id; self.startedAt = startedAt; self.draft = draft
@@ -26,11 +29,15 @@ public struct ActiveWorkout: Hashable, Sendable {
         runningSince.map { max(0, (now - $0) / 1000) } ?? elapsedSeconds
     }
     public mutating func pause(at now: Double) {
+        if runningSince != nil { pausedAt = now }
         elapsedSeconds = seconds(at: now)
         runningSince = nil
     }
     public mutating func resume(at now: Double) {
-        if runningSince == nil { runningSince = now - elapsedSeconds * 1000 }
+        guard runningSince == nil else { return }
+        runningSince = now - elapsedSeconds * 1000
+        if let pausedAt, now > pausedAt { pauses.append([pausedAt, now]) }
+        pausedAt = nil
     }
 
     public mutating func startRest(seconds: Int, at now: Double) {
@@ -65,6 +72,8 @@ public struct ActiveWorkout: Hashable, Sendable {
         runningSince = json["timerRunning"]?.bool == true ? json["timerStartTS"]?.number.positive : nil
         restEndsAt = json["restEndsAt"]?.number
         restStartedAt = json["restStartedAt"]?.number
+        pauses = (json["iosPauses"]?.array ?? []).compactMap { $0.array?.compactMap(\.number) }.filter { $0.count == 2 }
+        pausedAt = json["iosPausedAt"]?.number
     }
 
     /// Schreibt die Einheit so, dass auch die Web-App sie öffnen kann. Unbekannte Felder bleiben.
@@ -82,6 +91,8 @@ public struct ActiveWorkout: Hashable, Sendable {
         json["timerStartTS"] = .number(runningSince ?? 0)
         json["restEndsAt"] = restEndsAt.map(JSONValue.number)
         json["restStartedAt"] = restStartedAt.map(JSONValue.number)
+        json["iosPauses"] = pauses.isEmpty ? nil : .array(pauses.map { .array($0.map(JSONValue.number)) })
+        json["iosPausedAt"] = pausedAt.map(JSONValue.number)
         if json["workoutMode"] == nil { json["workoutMode"] = "home" }
         if json["customDay"] == nil {
             let day = TrainingPlan.phase(draft.phase).day(draft.dayID)

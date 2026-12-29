@@ -59,9 +59,10 @@ struct RootView: View {
             }
         }
         .tint(tab.color)
+        .environment(state.health)
         .workoutAccessory(state.workout)
         .fullScreenCover(isPresented: $workout.isPresented, onDismiss: state.workout.dismissed) {
-            WorkoutScreen(state: state, model: state.workout).tint(AppTab.strength.color)
+            WorkoutScreen(state: state, model: state.workout).tint(AppTab.strength.color).environment(state.health)
         }
         .sensoryFeedback(.warning, trigger: state.workout.finishedRests)
         .task(id: state.workout.workout?.restEndsAt) { await state.workout.waitForRestEnd() }
@@ -72,12 +73,16 @@ struct RootView: View {
         .onChange(of: state.cardio.isRunning && tab == .cardio, initial: true) { _, isActive in UIApplication.shared.isIdleTimerDisabled = isActive }
         .onChange(of: scenePhase) {
             today = Day(.now)
-            if scenePhase != .active { state.cardio.sync() }
+            if scenePhase != .active { state.cardio.sync() } else { Task { await state.health.sync(); await state.health.refreshToday() } }
         }
+        // Neue, geänderte und gelöschte Einträge gleich mit Apple Health abgleichen.
+        .task(id: HealthTrigger(entries: [state.store.data[.history], state.store.data[.cardio], state.store.data[.weights]])) { await state.health.sync() }
         .onChange(of: today) { try? state.store.update { $0.extendPhaseForSickness(today: today) } }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in today = Day(.now) }
     }
 }
+
+private struct HealthTrigger: Equatable { let entries: [[JSONValue]] }
 
 /// Löst nach jeder Änderung das Warten auf den nächsten Wechsel neu aus.
 private struct CardioTick: Equatable {

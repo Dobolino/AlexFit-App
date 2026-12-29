@@ -46,7 +46,7 @@ struct LogRow: View {
         let parts = [
             entry.cardio.map(\.details) ?? entry.seconds.map { "\(Int(($0 / 60).rounded())) Min." },
             entry.source == .history && !entry.exercises.isEmpty ? "\(entry.exercises.count) \(entry.exercises.count == 1 ? "Übung" : "Übungen")" : nil,
-            entry.done > 0 ? "\(Int(entry.done)) Sätze" : nil, records > 0 ? "\(records) \(records == 1 ? "Bestwert" : "Bestwerte")" : nil,
+            entry.done > 0 ? "\(Int(entry.done)) \(entry.done == 1 ? "Satz" : "Sätze")" : nil, records > 0 ? "\(records) \(records == 1 ? "Bestwert" : "Bestwerte")" : nil,
         ].compactMap { $0 }
         LinkRow(title: entry.title.swiss, detail: ((showsDate ? [entry.date?.short ?? "Ohne Datum"] : []) + parts).joined(separator: " · "),
                 symbol: entry.cardio?.type.symbol ?? (entry.isCardio ? "figure.run" : "dumbbell"), color: entry.isCardio ? .sea : .violet)
@@ -70,7 +70,7 @@ struct LogDetailScreen: View {
                         FlowLayout {
                             Chip(entry.status.rawValue, symbol: entry.status == .partial ? "circle.lefthalf.filled" : "checkmark")
                             Chip(entry.cardio.map { clock($0.totalSeconds) } ?? entry.seconds.map { "\(Int(($0 / 60).rounded())) Min." } ?? "Dauer nicht gespeichert", symbol: "clock")
-                            if entry.done > 0 { Chip(entry.planned.map { "\(Int(entry.done)) von \(Int($0)) Sätzen" } ?? "\(Int(entry.done)) Sätze") }
+                            if entry.done > 0 { Chip(entry.planned.map { "\(Int(entry.done)) von \(Int($0)) Sätzen" } ?? "\(Int(entry.done)) \(entry.done == 1 ? "Satz" : "Sätze")") }
                             if entry.volume > 0 { Chip("\(Int(entry.volume.rounded()).formatted()) kg bewegt") }
                             if let cardio = entry.cardio {
                                 if let distance = cardio.distance { Chip(distance) }
@@ -82,6 +82,7 @@ struct LogDetailScreen: View {
                         if !entry.note.isEmpty { Text(entry.note) }
                     }
                 }
+                HealthEntryCard(raw: entry.raw, source: entry.source)
                 ForEach(Array(entry.exercises.enumerated()), id: \.offset) { _, exercise in card(exercise) }
                 if entry.source == .history, entry.exercises.isEmpty { Text("Zu dieser Einheit sind keine Übungen gespeichert.").foregroundStyle(.secondary) }
                 Button("Einheit löschen", role: .destructive) { asksToDelete = true }.buttonStyle(.bordered).padding(.top, 8)

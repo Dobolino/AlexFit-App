@@ -18,6 +18,8 @@ final class BackupCenter {
 
     private(set) var undoPoint: UndoPoint?
     @ObservationIgnored let store: DataStore
+    /// Läuft direkt nach einem Import und nach dem Rückgängigmachen.
+    @ObservationIgnored var didReplaceData: () -> Void = {}
     @ObservationIgnored private let undoURL: URL
 
     init(store: DataStore, directory: URL) {
@@ -52,6 +54,7 @@ final class BackupCenter {
             throw error
         }
         undoPoint = point
+        didReplaceData()
     }
 
     /// Ob seit dem Import etwas geändert wurde, das beim Rückgängigmachen verloren ginge.
@@ -66,6 +69,7 @@ final class BackupCenter {
         try store.update { $0 = AppData(values: values) }
         try? FileManager.default.removeItem(at: undoURL)
         self.undoPoint = nil
+        didReplaceData()
     }
 
     func exportFile(now: Date = .now) throws -> Data { try Backup.file(for: store.data, exportedAt: now) }

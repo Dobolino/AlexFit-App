@@ -56,7 +56,7 @@ import Testing
             saved += 1
             let summary = try data.finishWorkout(at: now, today: c.today)
             let mine = try #require(data[.history].last)
-            for key in Set(entry.object!.keys).union(mine.object!.keys).sorted() { #expect(mine[key] == entry[key], "Fall \(i), \(key)") }
+            for key in Set(entry.object!.keys).union(mine.object!.keys).subtracting(["ios"]).sorted() { #expect(mine[key] == entry[key], "Fall \(i), \(key)") }
             #expect(data.activeWorkout == nil && data[.history].count == before[.history].count + 1)
             #expect(summary.isPartial == (entry["status"] == "partial"))
         }

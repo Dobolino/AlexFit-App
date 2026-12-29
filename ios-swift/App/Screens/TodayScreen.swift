@@ -20,12 +20,14 @@ struct TodayScreen: View {
             ScrollView {
                 VStack(spacing: 14) {
                     if let reason = data.pauseReason { PauseCard(reason: reason, sickDays: data.program(today: today).sickDays.count) { change { $0.resumeStreak() } } }
+                    HealthQuestions()
                     goals
                     WeekStrip(week: week, today: today, selected: $selected)
                     if let entry = week.first(where: { $0.day == selected ?? today }), entry.day != today || entry.state == .skipped { dayCard(entry) }
                     FocusCard(focus: data.todayFocus(on: today), today: today, isOnHold: Safety.isTrainingOnHold(reports: data.painReports),
                               lowRecovery: data.recovery.last { $0.date == today }?.isLow == true, hint: hint, action: perform,
                               skip: data.consistency(today: today).canSkip(today) && data.activeWorkout == nil ? { skipping = today } : nil)
+                    if state.health.isOn(.daily) { HealthDayCard(day: state.health.today) }
                     more
                 }
                 .padding(.horizontal)
@@ -40,6 +42,7 @@ struct TodayScreen: View {
                         Button("Krank melden", systemImage: "cross.case") { sheet = .sick }
                         Button("Ferien: Serie pausieren", systemImage: "beach.umbrella") { change { $0.pauseStreak(.holiday, from: today, today: today) } }
                     }
+                    Button("Apple Health", systemImage: "heart") { sheet = .health }
                     Button("Daten und Sicherung", systemImage: "externaldrive") { sheet = .data }
                 }
             }
@@ -53,6 +56,12 @@ struct TodayScreen: View {
                     DataScreen(center: state.backups)
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig", role: .confirm) { self.sheet = nil } } }
                 }
+            case .health:
+                NavigationStack {
+                    HealthScreen(state: state)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig", role: .confirm) { self.sheet = nil } } }
+                }
+                .environment(state.health)
             case .sick: SickSheet(state: state, today: today)
             case .recovery: RecoverySheet(state: state, today: today)
             }
@@ -179,7 +188,7 @@ struct TodayScreen: View {
 }
 
 private enum TodaySheet: String, Identifiable {
-    case data, sick, recovery
+    case data, health, sick, recovery
     var id: String { rawValue }
 }
 

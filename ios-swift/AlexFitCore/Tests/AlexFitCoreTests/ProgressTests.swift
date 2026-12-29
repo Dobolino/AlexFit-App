@@ -73,7 +73,9 @@ import Testing
             let count = data[.cardio].count
             try data.saveCardioSession(intensity: a["intensity"]?.string.flatMap(CardioEntry.Intensity.init), note: a["note"]!.string!, timeZone: zone)
             #expect(data.activeCardio == nil && data[.cardio].count == count + 1, "Fall \(i)")
-            #expect(plain(.array(data[.cardio].filter { $0["source"] == "live-timer" })) == plain(c.after), "Fall \(i)")
+            // Die Uhrzeiten für Apple Health gibt es nur auf dem iPhone.
+            let saved = data[.cardio].filter { $0["source"] == "live-timer" }.map { var entry = $0; entry["ios"] = nil; return entry }
+            #expect(plain(.array(saved)) == plain(c.after), "Fall \(i)")
             // Derselbe Timer erzeugt keinen zweiten Eintrag.
             data.activeCardio = session
             try data.saveCardioSession(intensity: nil, note: "")

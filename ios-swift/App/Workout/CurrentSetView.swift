@@ -146,7 +146,7 @@ struct CurrentSetView: View {
 
     // MARK: Referenz und Aktionen
 
-    @ViewBuilder private var reference: some View {
+    private var reference: some View {
         let context = model.context
         let advice = Progression.advice(
             for: definition, history: context.history, steps: data.dumbbells, isBlocked: context.blocked.contains(definition.name),

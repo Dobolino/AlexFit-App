@@ -1,6 +1,6 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 5 fertig, als Nächstes Phase 6
+Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 6 fertig, als Nächstes Phase 7
 
 **Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs`, `Tools/generate-workout-fixtures.cjs` und `Tools/generate-progress-fixtures.cjs`.
 
@@ -246,6 +246,21 @@ Vier Tabs: **Heute** (Blau, `sun.max`), **Krafttraining** (Violett, `dumbbell`),
 - Apple sagt der App nicht, ob du das Lesen abgelehnt hast. Sie zeigt darum «Keine Daten verfügbar» und nennt den Weg zu den Einstellungen.
 - Bei gesperrtem iPhone sind Health-Daten meist nicht lesbar.
 
+**So ist es umgesetzt:**
+
+- Alles steht unter «Heute» → «Mehr» → «Apple Health». Jeder Schalter fragt nur seine eigene Erlaubnis.
+- Gesichert wird ab dem Einschalten. Ältere Trainings lassen sich im Trainingsverlauf einzeln sichern.
+- Beginn, Ende und Pausen merkt sich die iPhone-App im Zusatzfeld `ios` eines Eintrags. Die Web-App ignoriert es.
+- Nicht gesichert werden nachgetragenes Cardio, nachgetragenes Gewicht, Einheiten mit unbekannten Pausen und Einträge, deren Datum oder Dauer später geändert wurde. Die App nennt den Grund.
+- Kalorien schreibt AlexFit nicht, sie wären geschätzt.
+- Gewicht und Cardio anderer Apps übernimmst du von Hand. Eigene Werte werden nie ersetzt, Übernommenes geht nicht zurück an Apple Health.
+- Ein Import oder dessen Rücknahme löscht nichts in Apple Health.
+- Die Distanz wird auf die Abschnitte ohne Pause verteilt. Sonst zieht Apple Health den Anteil der Pause ab.
+- Jede Abfrage nennt auch die früher erlaubten Funktionen. Sonst verwirft Apple Health eine schon erteilte Schreiberlaubnis.
+- Was gesichert ist, merkt sich `Health.json` auf dem iPhone. Die Datei gehört nicht zur Sicherung.
+- Ohne Leseerlaubnis für Trainings kann die App Überschneidungen nicht erkennen.
+- Seit iOS 27 lässt sich das Lesen auf die letzten 30 Tage begrenzen. Ältere Werte fehlen dann beim Übernehmen.
+
 ## 7. Mitteilungen und iPhone-Funktionen (Phase 7)
 
 | Funktion | Vorschlag |
@@ -266,7 +281,7 @@ Vier Tabs: **Heute** (Blau, `sun.max`), **Krafttraining** (Violett, `dumbbell`),
 
 ## 8. Kostenlose Apple-ID
 
-Geprüft am 29.12.2026 in Apples Dokumentation, siehe Quellen. Vor Phase 6 und 7 prüfe ich erneut.
+Geprüft am 29.12.2026 in Apples Dokumentation, siehe Quellen. Vor Phase 6 nochmals geprüft: Apple Health geht mit dem kostenlosen Konto. Vor Phase 7 prüfe ich erneut.
 
 | Funktion | Kostenlos? |
 |---|---|

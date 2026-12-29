@@ -10,6 +10,7 @@ struct WorkoutSummaryView: View {
         ScrollView {
             VStack(spacing: 14) {
                 head
+                HealthQuestions()
                 tiles
                 records
                 planOffer

@@ -142,7 +142,11 @@ extension AppData {
         let entry = CardioEntry(type: session.type, date: date, minutes: Double(session.elapsedMs) / 60_000, km: km, meters: meters, intensity: intensity, note: note)
         let id = "cardio-cs-\(session.startedAt)"
         if !self[.cardio].contains(where: { $0["id"]?.string == id }) {
-            self[.cardio] = Self.byDate(self[.cardio] + [entry.json(basedOn: ["id": .string(id), "source": "live-timer"])])
+            var base: JSONValue = ["id": .string(id), "source": "live-timer"]
+            if let pauses = session.pauses, let end = session.endedAt {
+                base[Self.iPhoneKey] = ClockTimes(start: Double(session.startedAt), end: Double(end), pauses: pauses.map { $0.map(Double.init) }).json
+            }
+            self[.cardio] = Self.byDate(self[.cardio] + [entry.json(basedOn: base)])
         }
         activeCardio = nil
         return entry
