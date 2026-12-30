@@ -321,7 +321,7 @@ Beim Erneuern die App nicht löschen, sonst sind die Daten weg. Vorher immer sic
 
 Nach jeder Phase: bauen, alle Tests, im Simulator durchklicken, Bildschirmfotos prüfen, Fehler beheben, committen, pushen, kurz berichten.
 
-**Apple Watch (eigene Phase, noch nicht geplant im Detail):** Satz abschliessen am Handgelenk, Pausentimer mit Vibration, Puls während des Trainings. Der Rechenkern ist dafür wiederverwendbar.
+**Apple Watch (eigene Phase):** Vorschlag in [WATCH.md](WATCH.md), noch nicht freigegeben und noch nichts gebaut.
 
 ### Was der Simulator nicht zeigen kann
 
