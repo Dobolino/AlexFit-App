@@ -1,6 +1,6 @@
 # AlexFit für iPhone: Konzept
 
-Stand: 29.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 7 fertig, als Nächstes Phase 8
+Stand: 30.12.2026 · **freigegeben**, es gelten die Vorschläge aus Abschnitt 10 · Phasen 2 bis 8 fertig. Installation, Erneuern und Testliste stehen in [IPHONE.md](IPHONE.md)
 
 **Rechenkern testen:** `swift test` im Ordner `AlexFitCore`. Ändert sich die Web-App, schlägt `fixturesMatchCurrentWebApp` an. Dann die Vergleichsdaten neu erzeugen, Aufruf siehe Kopf von `Tools/generate-fixtures.cjs`, `Tools/generate-backup-fixtures.cjs`, `Tools/generate-workout-fixtures.cjs` und `Tools/generate-progress-fixtures.cjs`.
 
@@ -287,7 +287,7 @@ Alles ist unter «Heute», Menü oben rechts, «Mitteilungen» einstellbar. Am A
 
 ## 8. Kostenlose Apple-ID
 
-Geprüft am 29.12.2026 in Apples Dokumentation, siehe Quellen. Vor Phase 6 nochmals geprüft: Apple Health geht mit dem kostenlosen Konto. Vor Phase 7 erneut geprüft: Nichts davon braucht das bezahlte Konto. Offen bleibt der Test von AlarmKit, App-Gruppe und Kurzbefehlen auf dem iPhone.
+Geprüft am 29.12.2026 in Apples Dokumentation, siehe Quellen. Vor Phase 6 nochmals geprüft: Apple Health geht mit dem kostenlosen Konto. Vor Phase 7 erneut geprüft: Nichts davon braucht das bezahlte Konto. Am 30.12.2026 mit dem kostenlosen Konto signiert und auf dem iPhone installiert, samt HealthKit, App-Gruppe und Widget. Ob Wecker und Kurzbefehle dort funktionieren, zeigt die Testliste.
 
 | Funktion | Kostenlos? |
 |---|---|
